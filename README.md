@@ -46,11 +46,28 @@ Extrait cité : REGLE FICTIVE DE TEST : dommage au velo fictif.
 
 La vérification technique ne démontre pas l'applicabilité juridique.
 
+## Où en est le prototype de travail
+
+Un prototype plus récent que le code de ce dépôt est mesuré sur des dossiers fictifs et des décisions publiques. Son code n'est pas publié à ce stade ; ses résultats le sont, échecs compris.
+
+| Mesuré le 29 novembre 2026 | Résultat |
+| --- | --- |
+| Dossier fictif de 100 pages : passages cités retrouvés mot pour mot dans les pièces | 200 sur 200 |
+| Faits clés d'une grille établie à l'avance, présents dans la lecture | 30 sur 41 |
+| Désaccords entre pièces restitués | 6 sur 12 |
+| Retrouver un article visé par la Cour de cassation (300 décisions publiques), seuil fixé à 60 % | **non atteint** : 7 % à 49 % selon la méthode |
+| Tentatives de sortie vers le réseau depuis l'analyse d'un dossier | 4 sur 4 refusées par le système |
+
+![Une phrase de la lecture et la page de la pièce d'où elle vient](docs/images/releve-2026-11-29/lecture_et_preuve.png)
+
+Conditions, méthode et limites : [relevé de mesures du 29 novembre 2026](docs/RELEVE_2026-11-29.md). Ces mesures portent sur des données fictives ou publiques ; elles ne démontrent pas une fiabilité juridique.
+
 ## Documentation
 
 - [Fonctionnalités disponibles et limites](docs/ETAT_PROJET.md)
 - [Architecture du dépôt](docs/ARCHITECTURE.md)
 - [Tests et conditions de reproduction](docs/TESTS.md)
+- [Relevé de mesures du 29 novembre 2026](docs/RELEVE_2026-11-29.md)
 - [Laboratoire et expériences publiées](laboratoire/README.md)
 - [Contribuer](CONTRIBUTING.md)
 

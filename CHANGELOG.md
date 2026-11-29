@@ -1,5 +1,11 @@
 # Journal des versions publiques
 
+## 2026-11-29 — relevé de mesures du prototype de travail
+
+- Publication d'un [relevé daté](docs/RELEVE_2026-11-29.md) : lecture tracée d'un dossier fictif de 100 pages, recherche de textes de loi sur 300 décisions publiques, vérifications de confidentialité, méthode et limites.
+- Les objectifs non atteints y figurent, dont le seuil fixé pour la recherche de textes.
+- Captures d'écran sur dossier fictif. Le code de ce prototype n'est pas publié à ce stade ; le code du dépôt est inchangé.
+
 ## 2026-11-15 — état vérifiable et expériences locales
 
 - Présentation recentrée sur les fonctions disponibles, leurs tests et leurs limites.
