@@ -5,6 +5,9 @@
 - Publication d'un [relevé daté](docs/RELEVE_2026-11-29.md) : lecture tracée d'un dossier fictif de 100 pages, recherche de textes de loi sur 300 décisions publiques, vérifications de confidentialité, méthode et limites.
 - Les objectifs non atteints y figurent, dont le seuil fixé pour la recherche de textes.
 - Captures d'écran sur dossier fictif. Le code de ce prototype n'est pas publié à ce stade ; le code du dépôt est inchangé.
+- Ajout de [Comment Beaume fonctionne](docs/FONCTIONNEMENT.md) : les blocs, ce qui circule entre eux, qui décide de quoi, avec deux schémas.
+- Page d'accueil réorganisée : aperçu, schéma du parcours, mesures, plan du dépôt, documentation par besoin.
+- Relevé complété par deux mesures de recherche de textes faites le soir du 29 novembre.
 
 ## 2026-11-15 — état vérifiable et expériences locales
 

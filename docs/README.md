@@ -2,8 +2,9 @@
 
 | Besoin | Document |
 | --- | --- |
+| Comprendre le fonctionnement | [Comment Beaume fonctionne](FONCTIONNEMENT.md) |
 | Premier essai et installation | [Démarrage](DEMARRAGE.md) |
-| Modules et flux | [Architecture](ARCHITECTURE.md) |
+| Modules et flux du code publié | [Architecture](ARCHITECTURE.md) |
 | Fonctionnalités et limites | [État du projet](ETAT_PROJET.md) |
 | Périmètre | [Périmètre du prototype](ROADMAP.md) |
 | Tests et CI | [Tests](TESTS.md) |

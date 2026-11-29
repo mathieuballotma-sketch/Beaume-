@@ -23,7 +23,7 @@ Les essais et leurs limites sont décrits avec le code. Les poids des modèles e
 
 ## Prototype de travail non publié
 
-Un prototype de travail plus récent, dont le code n'est pas publié à ce stade, a fait l'objet de mesures datées sur dossiers fictifs et décisions publiques : lecture tracée d'un dossier de 100 pages, textes de loi, isolation réseau de l'analyse. Résultats, échecs et limites : [relevé du 29 novembre 2026](RELEVE_2026-11-29.md). Ce relevé ne modifie pas l'état du code publié décrit ci-dessus.
+Un prototype de travail plus récent, dont le code n'est pas publié à ce stade, a fait l'objet de mesures datées sur dossiers fictifs et décisions publiques : lecture tracée d'un dossier de 100 pages, textes de loi, isolation réseau de l'analyse. Son fonctionnement est expliqué dans [Comment Beaume fonctionne](FONCTIONNEMENT.md). Résultats, échecs et limites : [relevé du 29 novembre 2026](RELEVE_2026-11-29.md). Ce relevé ne modifie pas l'état du code publié décrit ci-dessus.
 
 ## Points à démontrer avant un essai professionnel
 
