@@ -21,6 +21,10 @@ Le [laboratoire](../laboratoire/README.md) contient un parcours expérimental su
 
 Les essais et leurs limites sont décrits avec le code. Les poids des modèles et les corpus juridiques réels ne sont pas publiés. Une exécution locale ou un test réussi ne prouve pas la sécurité ou la fidélité générale.
 
+## Prototype de travail non publié
+
+Un prototype de travail plus récent, dont le code n'est pas publié à ce stade, a fait l'objet de mesures datées sur dossiers fictifs et décisions publiques : lecture tracée d'un dossier de 100 pages, textes de loi, isolation réseau de l'analyse. Résultats, échecs et limites : [relevé du 29 novembre 2026](RELEVE_2026-11-29.md). Ce relevé ne modifie pas l'état du code publié décrit ci-dessus.
+
 ## Points à démontrer avant un essai professionnel
 
 - Pertinence du résumé et qualité des liens entre faits et passages.
