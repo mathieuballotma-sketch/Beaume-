@@ -1,1 +1,0 @@
-"""Outils de benchmark Beaume."""

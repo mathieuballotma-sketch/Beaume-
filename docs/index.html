@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beaume — lecture de dossiers pour avocats, sur l'ordinateur</title>
+<meta name="description" content="Beaume lit le dossier du client sur l'ordinateur de l'avocat et montre chaque fait recopié mot pour mot, avec sa pièce et sa page. Rien n'est inventé, rien du dossier ne sort.">
+<link rel="canonical" href="https://mathieuballotma-sketch.github.io/Beaume-/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Beaume">
+<meta property="og:title" content="Beaume — chaque fait, recopié mot pour mot, avec sa pièce et sa page">
+<meta property="og:description" content="Lecture de dossiers pour avocats, sur l'ordinateur. Rien d'inventé, rien du dossier ne sort. Démonstration sur un dossier fictif et preuves mesurées.">
+<meta property="og:url" content="https://mathieuballotma-sketch.github.io/Beaume-/">
+<meta property="og:image" content="https://mathieuballotma-sketch.github.io/Beaume-/apercu_social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Beaume : un passage recopié d'une pièce, surligné sur sa page">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --papier:#f7f5f0; --blanc:#fffefb; --encre:#201f1c; --doux:#77736a; --trait:#e4dfd4; --vert:#2a6b52; --bleu:#3a5f8a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--papier); color:var(--encre); font:16px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .page { max-width:980px; margin:0 auto; padding:34px 28px 60px; }
+  .marque { font:600 19px Georgia, serif; letter-spacing:.02em; margin:0 0 30px; }
+  h1 { font:600 40px/1.15 Georgia, "Iowan Old Style", serif; margin:0 0 14px; max-width:760px; }
+  .promesse { font-size:19px; color:var(--doux); margin:0 0 26px; max-width:720px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 30px; }
+  .actions a { text-decoration:none; font-weight:600; border-radius:8px; padding:10px 18px; border:1px solid var(--encre); color:var(--encre); background:var(--blanc); }
+  .actions a.fort { background:var(--encre); color:var(--blanc); }
+  .capture { display:block; width:100%; border:1px solid var(--trait); border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+  .trois { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:34px 0; }
+  .trois div { background:var(--blanc); border:1px solid var(--trait); border-radius:10px; padding:16px 18px; }
+  .trois h2 { font:600 18px Georgia, serif; margin:0 0 6px; }
+  .trois p { margin:0; color:var(--doux); font-size:15px; }
+  .chiffres { border-top:1px solid var(--trait); padding-top:22px; }
+  .chiffres h2, .contact h2 { font:600 22px Georgia, serif; margin:0 0 8px; }
+  .chiffres p, .contact p { color:var(--doux); margin:0 0 10px; }
+  .chiffres b { color:var(--encre); }
+  .contact { border-top:1px solid var(--trait); padding-top:22px; margin-top:26px; }
+  @media (max-width:760px) { h1 { font-size:30px; } .trois { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="marque">Beaume</p>
+  <h1>Chaque fait, recopié mot pour mot, avec sa pièce et sa page</h1>
+  <p class="promesse">Beaume lit le dossier du client sur l'ordinateur de l'avocat. Il montre les passages utiles tels qu'ils sont
+    écrits, et un clic ouvre la page de la pièce. Rien n'est inventé, rien du dossier ne sort.</p>
+  <p class="actions">
+    <a class="fort" href="demo/">Voir la démonstration</a>
+    <a href="https://github.com/mathieuballotma-sketch/Beaume-/blob/main/preuves/RESULTATS.md">Résultats mesurés</a>
+    <a href="https://github.com/mathieuballotma-sketch/Beaume-">Le projet sur GitHub</a>
+  </p>
+  <a href="demo/"><img class="capture" src="images/demo.png" alt="L'écran de Beaume sur un dossier fictif : les passages recopiés des pièces, et la page de la pièce avec le passage surligné" width="1600" height="1000"></a>
+  <div class="trois">
+    <div><h2>Local</h2><p>L'analyse se fait sur l'ordinateur, dans un espace fermé au réseau. Aucun mot du dossier n'est envoyé.</p></div>
+    <div><h2>Rien d'inventé</h2><p>Beaume ne rédige pas les faits : il les recopie des pièces et vérifie la copie à chaque analyse.</p></div>
+    <div><h2>Vérifiable en un geste</h2><p>Chaque passage renvoie à sa pièce et à sa page. L'avocat contrôle la source et décide.</p></div>
+  </div>
+  <div class="chiffres">
+    <h2>Mesuré, pas promis</h2>
+    <p>Sur trois dossiers fictifs, Beaume met sous les yeux de l'avocat <b>35 faits clés sur 44</b>, <b>24 sur 67</b> et <b>36 sur 78</b>.
+      Aucun fait trouvé par la version précédente n'est perdu. Les points faibles sont publiés avec les chiffres.</p>
+    <p>Mesures internes : la liste des faits clés a été écrite à l'avance et scellée par une autre session d'intelligence artificielle,
+      pas par un avocat. Beaume est un prototype : aucun avocat ne l'a encore utilisé.</p>
+  </div>
+  <div class="contact">
+    <h2>Avocat pilote, ou essai sur un dossier fictif</h2>
+    <p>Adresse de contact à venir. Merci de n'envoyer aucun dossier réel.</p>
+  </div>
+</div>
+</body>
+</html>
