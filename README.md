@@ -1,119 +1,119 @@
-<h1 align="center">Beaume</h1>
+# Beaume
+
+**Beaume lit le dossier de votre client sur votre ordinateur et vous montre chaque fait recopié mot pour mot, avec sa pièce et sa page.
+Rien n'est inventé, et rien du dossier ne sort de l'ordinateur.**
 
 <p align="center">
-  <b>Un assistant de travail local pour l’avocat.</b><br>
-  Il lit un dossier, en écrit une première lecture, et montre la preuve de chaque phrase.
+  <img src="docs/images/demo.png" alt="Démonstration de Beaume sur un dossier fictif : à gauche les passages recopiés des pièces, à droite la page de la pièce avec le passage surligné" width="900">
 </p>
 
 <p align="center">
-  <a href="https://github.com/mathieuballotma-sketch/Beaume-/actions/workflows/tests.yml"><img src="https://github.com/mathieuballotma-sketch/Beaume-/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-blue" alt="Licence AGPL-3.0"></a>
-  <a href="README.en.md"><img src="https://img.shields.io/badge/lang-English-lightgrey" alt="English overview"></a>
+  <a href="https://mathieuballotma-sketch.github.io/Beaume-/demo/">Voir la démonstration</a> ·
+  <a href="preuves/RESULTATS.md">Résultats mesurés</a> ·
+  <a href="#comment-cest-prouvé">Comment c'est prouvé</a> ·
+  <a href="#contact">Avocat pilote</a> ·
+  <a href="README.en.md">English</a>
 </p>
 
-<p align="center">
-  <img src="docs/images/releve-2026-11-29/lecture_et_preuve.png" alt="Une phrase de la lecture et la page de la pièce d'où elle vient, passage surligné" width="920">
-</p>
+> Beaume est un prototype. Aucun avocat ne l'a encore utilisé. Les chiffres ci-dessous sont des mesures internes, faites sur des
+> dossiers entièrement fictifs.
 
-> **Prototype en recherche.** Beaume assiste l’avocat ; il ne le remplace pas. L’avocat conserve l’analyse juridique, vérifie les faits, les sources, la pertinence et l’applicabilité des textes, puis prend les décisions. Ce dépôt contient un prototype et des expériences, **pas une application validée pour les dossiers de clients**.
+## Le problème
 
-## En bref
+Un dossier contentieux compte souvent plusieurs dizaines de pièces et une centaine de pages : contrats, courriels, attestations,
+bulletins de paie, décisions. Les lire, repérer les faits utiles et retrouver la page qui les prouve prend des heures.
+Les assistants d'intelligence artificielle courants vont plus vite, mais ils reformulent, ils peuvent inventer, et la plupart
+demandent d'envoyer le dossier sur des serveurs extérieurs.
 
-| Principe | Ce que cela veut dire |
-| --- | --- |
-| **Local** | Le dossier est lu sur l’ordinateur de l’avocat. Pendant l’analyse, l’accès au réseau est fermé par le système. |
-| **Tracé** | Chaque phrase renvoie à son passage, puis à la page de la pièce. Une phrase sans preuve est écartée. |
-| **Vérifiable** | L’avocat valide, corrige ou retire chaque phrase, et retrouve à la fin un document mis en page. |
-| **Mesuré** | Les résultats sont publiés avec leurs conditions, leurs limites et leurs échecs. |
+## Ce que fait Beaume
 
-## Comment ça marche
+- Il lit toutes les pièces du dossier (PDF, Word, courriels), page par page, sur l'ordinateur de l'avocat.
+- Il présente les passages utiles **recopiés tels quels**, chacun avec sa pièce et sa page.
+- Un clic ouvre la page de la pièce, le passage surligné.
+- Il dit ce qu'il n'a pas lu et ce qui reste à vérifier : le sens, les négations.
+- L'avocat vérifie et décide. Beaume est une aide à la lecture, pas un avis juridique.
 
-![Le parcours d’un dossier : lire, trier, rédiger, contrôler, montrer, décider](docs/images/fonctionnement/parcours.svg)
+## Pourquoi c'est différent
 
-**Le programme encadre le modèle.** Le modèle de langue n’écrit que des phrases courtes, à partir de passages que le programme lui donne. Le programme lit, trie, contrôle et montre. L’avocat décide.
+| Principe | En pratique |
+|---|---|
+| **Local** | L'analyse se fait sur l'ordinateur, dans un espace fermé au réseau. Aucun mot du dossier n'est envoyé. |
+| **Rien d'inventé** | Beaume ne rédige pas les faits : il les recopie. Sur le dossier de la démonstration, les 144 passages affichés sont tous retrouvés mot pour mot dans leur pièce. |
+| **Vérifiable en un geste** | Chaque passage renvoie à sa pièce et à sa page. L'avocat contrôle la source au lieu de faire confiance. |
+| **Franc sur ses limites** | Il signale ce qu'il n'a pas lu et n'annonce jamais un résultat « complet ». |
 
-Les blocs, ce qui circule entre eux et qui décide de quoi : **[Comment Beaume fonctionne](docs/FONCTIONNEMENT.md)**.
+## Résultats mesurés
 
-## Ce qui est mesuré
+Combien de **faits clés** d'un dossier (ceux qu'un avocat doit retrouver) Beaume met sous les yeux, avec leur pièce.
+Intervalles de confiance à 95 % entre crochets.
 
-| Mesuré le 29 novembre 2026, sur dossier fictif et décisions publiques | Résultat |
-| --- | --- |
-| Passages cités retrouvés mot pour mot dans les pièces (dossier de 100 pages) | 200 sur 200 |
-| Faits clés d’une grille établie à l’avance, présents dans la lecture | 30 sur 41 |
-| Désaccords entre pièces restitués | 6 sur 12 |
-| Retrouver un article visé par la Cour de cassation (300 décisions publiques), seuil fixé à 60 % | **non atteint** : 7 % à 49 % selon la méthode |
-| Tentatives de sortie vers le réseau depuis l’analyse d’un dossier | 4 sur 4 refusées par le système |
+| Dossier fictif | Taille | Rôle | Version du 2 décembre 2026 | Version du 4 décembre 2026 |
+|---|---|---|---|---|
+| L1 | 41 pièces, 88 pages | réglage | 32 / 44 (73 %) | **35 / 44 (80 %)** [65 ; 89] |
+| L3 | 35 pièces, 94 pages | réglage | 21 / 67 (31 %) | **24 / 67 (36 %)** [25 ; 48] |
+| L2 | 33 pièces, 89 pages | validation | 31 / 78 (40 %) | **36 / 78 (46 %)** [36 ; 57] ¹ |
 
-Conditions, méthode et limites : **[relevé de mesures du 29 novembre 2026](docs/RELEVE_2026-11-29.md)**. Ces mesures portent sur des données fictives ou publiques ; elles ne démontrent pas une fiabilité juridique.
+¹ L2 a été mesuré le 3 décembre avec l'avant-dernière version, pas encore avec celle du 4 décembre.
 
-## Ce que contient ce dépôt
+- **Aucun fait perdu** : chaque fait trouvé par la version du 2 décembre l'est encore par la suivante, sur les trois dossiers.
+- **Un gain régulier mais pas encore démontré** : 3 à 5 faits de plus sur chaque dossier, mais les intervalles se recouvrent.
+- **Points faibles**, chiffrés dans [RESULTATS](preuves/RESULTATS.md) :
+  - faits sans date ni montant : 2 sur 16 sur L3 ;
+  - lignes de tableau : 3 sur 12 sur L3 ;
+  - désaccords entre pièces restitués en entier : 0 sur 10 sur L1, 0 sur 15 sur L3.
+- **Durée** : environ une minute pour un dossier de 90 pages, sur un ordinateur portable récent. C'est une indication, pas une mesure
+  au protocole.
 
-Deux choses à ne pas confondre :
+## Comment c'est prouvé
 
-- **Le prototype de travail**, montré ci-dessus. Son fonctionnement et ses mesures sont publiés ici ; son code ne l’est pas à ce stade.
-- **Le code publié**, plus ancien : un parcours d’analyse et des expériences, avec leurs tests.
+1. **Des dossiers 100 % fictifs**, fabriqués pour l'épreuve : contrats, courriels, attestations, tableaux, décisions.
+2. **La réponse est écrite avant.** Une séance de travail séparée écrit la liste des faits clés de chaque dossier. Elle la scelle
+   par son empreinte SHA-256 **avant** le premier passage de Beaume. Les empreintes sont [publiées](preuves/RESULTATS.md#empreintes).
+3. **Le critère est écrit avant.** Chaque essai est inscrit au registre avant la mesure : ce qui est attendu et ce qui le
+   réfuterait. Chaque inscription contient l'empreinte de la précédente : le passé ne peut pas être réécrit sans que cela se voie.
+4. **Un vérificateur indépendant** compare ce que Beaume affiche à la liste scellée. Il ne rend que des nombres.
+5. **Rien ne sort** : un contrôle décrit dans [RIEN_NE_SORT](preuves/RIEN_NE_SORT.md), que chacun peut compléter avec ses propres
+   outils de surveillance du réseau.
 
-| Dossier | Contenu |
-| --- | --- |
-| [`docs/`](docs/README.md) | La documentation : fonctionnement, mesures, état du projet, démarrage |
-| [`beaume/`](docs/ARCHITECTURE.md) | Le parcours publié : lecture de PDF, sélection de passages, recherche d'articles, rapport |
-| [`laboratoire/`](laboratoire/README.md) | Des expériences séparées du parcours publié, chacune avec ses conditions et ses limites |
-| `scripts/` | La démonstration hors ligne, la préparation du corpus officiel, les bancs d'essai |
-| `tests/` | Les tests automatisés du code publié |
-| `data/` | Des scénarios fictifs pour la démonstration et les tests |
+Ce que ces preuves ne disent pas encore :
 
-### Le code publié
+- La liste des faits clés a été écrite par une autre session d'intelligence artificielle, pas par un avocat. D'où la mention
+  « mesure interne ».
+- L1 et L3 ont servi au réglage. Seul L2 sert de contrôle.
+- Le programme et les dossiers d'évaluation restent privés : personne d'extérieur ne peut refaire ces mesures.
 
-Le parcours principal publié sait extraire le texte de PDF textuels, découper et sélectionner des passages, rechercher des articles candidats dans un corpus local et appeler un modèle local via Ollama. Les références sélectionnées sont reconstruites à partir du corpus ; le programme contrôle notamment l’existence de l’article et de sa version à la date de référence, puis produit un rapport Markdown. Ces contrôles dépendent du corpus disponible : ils ne prouvent pas que l’article est pertinent ou applicable au dossier. La démonstration ci-dessous utilise une réponse fixe et des données fictives.
+## Essayer Beaume
 
-Le [laboratoire](laboratoire/README.md) contient des expériences distinctes du parcours principal : un prototype d’orchestration et d’OCR Apple, un adaptateur de génération utilisant `llama.cpp`, et des [sources Swift expérimentales](laboratoire/inference_swift_experimentale/README.md) pour certaines opérations d’inférence, dont un parcours pour une configuration spécifique de Qwen2. Ces dernières ne forment pas un moteur prêt à l’emploi et ne fournissent pas ici de génération complète reproductible. Les conditions et limites figurent dans chaque dossier.
+- **[La démonstration en ligne](https://mathieuballotma-sketch.github.io/Beaume-/demo/)** montre l'écran de Beaume lui-même, figé
+  sur une vraie analyse du dossier fictif L1. Un clic ouvre le passage, puis la page de la pièce, le passage surligné.
+  Rien à installer. La même page est dans [`docs/demo/`](docs/demo/).
+- **Un extrait lisible ici** : [`demo/`](demo/README.md). Une vidéo tournée sur un ordinateur hors réseau viendra s'y ajouter.
+- **Vous êtes avocat ?** Devenez avocat pilote, ou confiez-nous un dossier fictif de votre choix pour un essai : voir [Contact](#contact).
 
-## Essayer la démonstration
+Le programme n'est pas distribué à ce stade.
 
-Python 3.11 ou plus récent est nécessaire ; Python 3.12 est recommandé. L’installation des dépendances nécessite une connexion. Une fois installées, la démonstration s’exécute sans réseau, sans modèle et sans corpus externe.
+## Feuille de route
 
-```sh
-git clone https://github.com/mathieuballotma-sketch/Beaume-.git
-cd Beaume-
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev,corpus]'
-python scripts/demo_hors_ligne.py
-```
+- **Fait (décembre 2026)** :
+  - lecture de tout le dossier ;
+  - passages recopiés avec leur pièce et leur page ;
+  - page de la pièce ouverte en un clic ;
+  - contrôle « rien ne sort » ;
+  - preuves scellées.
+- **En cours** : les faits sans date ni montant, les lignes de tableau, les désaccords entre pièces.
+- **Ensuite** :
+  - un dossier d'évaluation jamais vu, avec des faits clés écrits par des avocats ;
+  - les premiers essais avec des avocats pilotes ;
+  - les textes de loi à examiner, dans leur version à la date des faits, avec un lien vers Légifrance ;
+  - une version pour Windows.
 
-Le rapport est créé dans `data/out/demo_hors_ligne.md`. Pour un essai avec modèle, corpus et PDF textuels, voir le [guide de démarrage](docs/DEMARRAGE.md). Les poids des modèles et les corpus juridiques ne sont pas inclus.
+## Contact
 
-Extrait de la démonstration, entièrement fictive :
+Avocat pilote, essai sur un dossier fictif, question sur les preuves : **adresse de contact à venir**.
 
-```text
-Contexte : DEMONSTRATION FICTIVE : dommage à un vélo fictif.
-Articles candidats (existence et version vérifiées dans le corpus ; pertinence et applicabilité non vérifiées)
-code_civil - Article 9999
-Source dans le dossier : exemple.pdf (page 1)
-Extrait cité : REGLE FICTIVE DE TEST : dommage au velo fictif.
-```
-
-La vérification technique ne démontre pas l’applicabilité juridique.
-
-## Documentation
-
-| Pour… | Lire |
-| --- | --- |
-| Comprendre le fonctionnement | [Comment Beaume fonctionne](docs/FONCTIONNEMENT.md) |
-| Voir les mesures, leurs limites et leurs échecs | [Relevé de mesures du 29 novembre 2026](docs/RELEVE_2026-11-29.md) |
-| Savoir ce qui est disponible | [État du projet](docs/ETAT_PROJET.md) |
-| Installer et essayer avec un modèle | [Démarrage](docs/DEMARRAGE.md) |
-| Lire le code publié | [Architecture du dépôt](docs/ARCHITECTURE.md) |
-| Refaire les tests | [Tests](docs/TESTS.md) |
-| Suivre les expériences | [Laboratoire](laboratoire/README.md) |
-| Proposer une modification | [Contribuer](CONTRIBUTING.md) |
-
-## Limites
-
-**Un passage localisé ne prouve pas qu’il étaye une affirmation.** Les contrôles et les tests ne démontrent ni l’exhaustivité du dossier, ni la fidélité générale d’un résumé, ni la pertinence juridique d’une référence. Le fonctionnement local ne garantit pas à lui seul la confidentialité.
-
-Projet porté par **Mathieu Bellot**, développeur indépendant et non avocat. Merci de ne pas joindre de dossiers clients aux issues ou aux jeux de tests.
+Merci de n'envoyer aucun dossier réel.
 
 ## Licence
 
-Le code est publié sous **GNU AGPL version 3 uniquement** : [LICENSE](LICENSE). Les modèles, corpus et contenus tiers gardent leurs propres conditions : [licences des données](docs/LICENCES_DONNEES.md).
+Contenu publié à partir de décembre 2026 : tous droits réservés (voir [LICENSE](LICENSE)). Les versions publiées jusqu'au
+29 novembre 2026 restent sous licence AGPL-3.0, dans l'historique du dépôt (repère `archive-octobre-2026`).
