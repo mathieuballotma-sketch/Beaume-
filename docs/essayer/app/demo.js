@@ -130,7 +130,7 @@
     avis(z);
     var P = S.plan(D, piecesRangees()), I = P.intro, intro = el("section", "dn-intro");
     intro.id = "dn-intro";
-    intro.append(el("p", "dn-sur", "Introduction · assemblée par le programme, sans phrase libre"));
+    intro.append(el("p", "dn-sur", "Introduction · assemblée à partir du dossier, sans phrase libre"));
     var lignes = el("dl", "dn-fiche"), ajoute = function(terme, texte) {
       if (!texte) return;
       var d = el("div");
@@ -182,7 +182,7 @@
     h.id = "dn-controle";
     z.append(h, el("p", "note", "La lecture ne conclut pas. Elle se termine par ce qui reste à vérifier."));
     var R = el("div", "rangs"), b = X.bilan, t = X.bordereaux_total;
-    rang(R, (D.versions || []).length, "paires à lire ensemble", "Deux écrits qui parlent du même jour et ne disent pas la même chose.", "versions");
+    rang(R, (D.versions || []).length, "Discordances entre pièces", "Deux écrits qui parlent du même jour et ne disent pas la même chose.", "versions");
     if (t) rang(R, t.absentes, "pièce annoncée et absente, selon Beaume", pl(t.annoncees, "pièce annoncée", "pièces annoncées") + " aux bordereaux. Ce rapprochement n'est pas encore fiable : voir la limite.", "manques");
     if (b) rang(R, b.phrases - b.gardees, "phrases lues et écartées de la lecture", "Sur " + nb(b.phrases) + " phrases lues. Chaque écart a son motif.", "manques");
     z.append(R);
@@ -224,7 +224,7 @@
         return c.fichiers + " fichiers (" + c.ecritures + " jeux de conclusions et " + c.pieces + " pièces), " + c.pages + " pages. Motif de chaque écart :";
       }(compte())));
       var u = el("ul", "dn-motifs");
-      [ [ b.ecarts.premier_tri, "non retenues au premier tri du programme" ], [ b.ecarts.hors_lecture, "retenues au tri, puis non reprises parmi les " + b.gardees + " passages de la lecture" ], [ b.ecarts.mentions, "mises à part comme mentions d'attestation (identité des témoins, formules légales)" ] ].forEach(function(x) {
+      (b.motifs || []).forEach(function(x) {
         var li = el("li");
         li.append(el("b", "", nb(x[0])), " " + x[1]);
         u.append(li);
@@ -265,9 +265,9 @@
       return document.querySelector(s);
     };
     AIDE.poser(q("#code"), "Les deux sont des recopies contrôlées mot pour mot. La différence tient à leur origine : « Document » pour un contrat, un avenant ou un bulletin de paie ; « Allégation » pour tout le reste, c'est-à-dire ce qu'une partie ou un témoin a écrit de son côté (écritures, lettres, courriels, attestations, documents internes). Aucun des deux ne dit si c'est vrai.", "dans");
-    AIDE.poser(q("#page .modes"), "Six façons de lire les mêmes passages. « Deux versions » met face à face deux écrits qui ne disent pas la même chose du même jour.", "dans");
-    AIDE.poser(q("#dn-intro .dn-sur"), "Ces lignes sont assemblées à partir du dossier : noms des parties, juridiction, nombres, termes des demandes. Aucun modèle de langage ne les rédige.", "dans");
-    AIDE.poser(q("#dn-NC"), "Le plan range les faits par leur date. Sans date lue, le programme ne choisit pas : le passage reste ici, visible.", "dans");
+    AIDE.poser(q("#page .modes"), "Six façons de lire les mêmes passages. « Discordances entre pièces » met face à face deux écrits qui ne disent pas la même chose du même jour.", "dans");
+    AIDE.poser(q("#dn-intro .dn-sur"), "Ces lignes sont assemblées à partir du dossier : noms des parties, juridiction, nombres, termes des demandes. Beaume ne rédige aucune de ces lignes.", "dans");
+    AIDE.poser(q("#dn-NC"), "Le plan range les faits par leur date. Sans date lue, Beaume ne choisit pas : le passage reste ici, visible.", "dans");
     AIDE.poser(q("#dn-bilan h3"), "Ces nombres viennent du relevé de l'analyse faite sur le Mac. La page n'explique pas comment les passages sont choisis : elle dit combien, et pourquoi ils ont été écartés.", "dans");
     AIDE.poser(q("#dn-bordereaux h3"), "Le bordereau est la liste des pièces qu'une partie annonce. Beaume le lit dans les écritures et cherche chaque pièce dans le dossier.", "dans");
     AIDE.poser(q("#exporter"), "Sur un Mac, Beaume met la lecture en page, avec le renvoi aux pièces, en PDF ou en Word. Ici, l'export montre le document de ce dossier fictif.", "apres");
@@ -277,7 +277,7 @@
     var T = document.getElementById("tiroir");
     if (!T) return;
     AIDE.poser(T.querySelector(".t-tete .etat"), "Le texte figure mot pour mot dans la pièce. Cela ne dit pas si c'est vrai.", "apres");
-    AIDE.poser(T.querySelector("details summary"), "Ce que le programme a contrôlé lui-même, et ce qu'il vous laisse vérifier.", "dans");
+    AIDE.poser(T.querySelector("details summary"), "Ce que Beaume a contrôlé lui-même, et ce qu'il vous laisse vérifier.", "dans");
     AIDE.poser(T.querySelector(".t-touches"), "Valider, corriger, retirer ou dire que c'est faux : dans l'application, chaque geste est gardé et peut s'annuler. Ici, vos gestes restent dans ce navigateur : rien n'est envoyé.", "dans");
   }
   function memeNumerotation() {
@@ -1091,7 +1091,7 @@
     cle: "paire",
     fait: "une paire de pièces lue dans « À contrôler ».",
     dit: "Ouvrez « À contrôler » et lisez une paire de pièces qui ne disent pas la même chose.",
-    aide: "Onglet « À contrôler », puis « paires à lire ensemble »."
+    aide: "Onglet « À contrôler », puis « Discordances entre pièces »."
   } ];
   var nbFaites = function() {
     return MISSIONS.filter(function(m) {
