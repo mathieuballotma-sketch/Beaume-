@@ -8,7 +8,7 @@ Rien n'est inventé, et rien du dossier ne sort de l'ordinateur.**
 </p>
 
 <p align="center">
-  <a href="https://mathieuballotma-sketch.github.io/Beaume-/demo/">Voir la démonstration</a> ·
+  <a href="https://mathieuballotma-sketch.github.io/Beaume-/essayer/"><b>Essayer Beaume : une visite de 5 minutes</b></a> ·
   <a href="preuves/RESULTATS.md">Résultats mesurés</a> ·
   <a href="#comment-cest-prouvé">Comment c'est prouvé</a> ·
   <a href="#contact">Avocat pilote</a> ·
@@ -17,6 +17,33 @@ Rien n'est inventé, et rien du dossier ne sort de l'ordinateur.**
 
 > Beaume est un prototype. Aucun avocat ne l'a encore utilisé. Les chiffres ci-dessous sont des mesures internes, faites sur des
 > dossiers entièrement fictifs.
+
+## Essayer Beaume : une visite de 5 minutes
+
+**[Ouvrir « Essayer Beaume »](https://mathieuballotma-sketch.github.io/Beaume-/essayer/)** : la première lecture d'un dossier fictif de
+licenciement (23 pièces, deux jeux de conclusions, 41 pages), faite par Beaume sur un Mac, sans connexion. Ses réponses sont rejouées
+dans votre navigateur. Les passages affichés sont ceux qu'il a retenus, sans retouche, défauts compris.
+
+- Une visite guidée en six étapes, qui se quitte à tout moment, ou une exploration libre.
+- La lecture suit le plan d'une note de synthèse. Chaque passage renvoie à sa pièce et à sa page ; la pièce s'ouvre à la bonne page,
+  le passage surligné.
+- La page dit ce qui a été écarté et pourquoi, et ce que Beaume ne fait pas encore bien.
+- Rien à installer pour cet essai. Sur vos propres dossiers, Beaume s'installe sur votre Mac : rien ne sort de votre ordinateur.
+
+La page est aussi dans [`docs/essayer/`](docs/essayer/).
+
+## Pour en savoir plus
+
+Vous lisez cette page sur GitHub, une plateforme publique où des millions de projets informatiques sont présentés et documentés,
+utilisée par les développeurs du monde entier. Beaume y a sa page : celle-ci. On y trouve, pour ceux qui le souhaitent, la
+présentation du projet, les résultats mesurés et leurs limites, la méthode de preuve, le contrôle « rien ne sort » et la
+démonstration. Où cliquer :
+
+- cette page d'accueil se lit comme un document (on l'appelle le « README ») ;
+- le dossier [`preuves`](preuves/) contient les résultats ;
+- [« Essayer Beaume »](https://mathieuballotma-sketch.github.io/Beaume-/essayer/) ouvre la démonstration.
+
+Tout cela est facultatif : la visite de 5 minutes suffit pour se faire une idée.
 
 ## Le problème
 
@@ -82,8 +109,9 @@ Ce que ces preuves ne disent pas encore :
 - L1 et L3 ont servi au réglage. Seul L2 sert de contrôle.
 - Le programme et les dossiers d'évaluation restent privés : personne d'extérieur ne peut refaire ces mesures.
 
-## Essayer Beaume
+## Autres démonstrations
 
+- **[Essayer Beaume : une visite de 5 minutes](https://mathieuballotma-sketch.github.io/Beaume-/essayer/)** : voir plus haut.
 - **[La démonstration en ligne](https://mathieuballotma-sketch.github.io/Beaume-/demo/)** montre l'écran de Beaume lui-même, figé
   sur une vraie analyse du dossier fictif L1. Un clic ouvre le passage, puis la page de la pièce, le passage surligné.
   Rien à installer. La même page est dans [`docs/demo/`](docs/demo/).
@@ -109,7 +137,8 @@ Le programme n'est pas distribué à ce stade.
 
 ## Contact
 
-Avocat pilote, essai sur un dossier fictif, question sur les preuves : **adresse de contact à venir**.
+Avocat pilote, essai sur vos dossiers, question sur les preuves :
+**[mathieu.ballotma@gmail.com](mailto:mathieu.ballotma@gmail.com?subject=Essai%20de%20Beaume%20sur%20mes%20dossiers)**.
 
 Merci de n'envoyer aucun dossier réel.
 
