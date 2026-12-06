@@ -23,7 +23,8 @@ h2 .num { color:var(--doux); margin-right:6px; }
 h3 { font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--doux); margin:22px 0 8px; }
 p { margin:0 0 14px; }
 .chapeau { font-size:20px; line-height:1.55; }
-.intention { font-weight:600; }
+.intention { font-weight:400; font-size:16px; line-height:1.5; padding:10px 14px; border-left:3px solid var(--encre); background:var(--blanc); margin:10px 0; }
+@media (max-width:640px) { section.premier h1 { font-size:25px; line-height:1.2; } .intention { font-size:15px; line-height:1.45; padding:8px 12px; } }
 .discret { color:var(--doux); font-size:15px; }
 .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:10px 0 14px; }
 .bouton { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:12px 26px; border-radius:10px; background:var(--encre); color:var(--blanc); font-weight:600; font-size:18px; text-decoration:none; border:1px solid var(--encre); }

@@ -372,9 +372,9 @@ const ETATS = {
   appuyee: [ "Appuyée par une pièce", "Une pièce le dit, mot pour mot. Cela ne dit pas si c'est vrai." ],
   propos: [ "Propos d'une personne", "Une pièce rapporte ce propos. C'est une affirmation, pas un fait établi." ],
   a_verifier: [ "À vérifier", "Beaume n'a pas su rattacher clairement cette phrase à son auteur." ],
-  ecartee: [ "Écartée par le contrôle", "Le modèle l'a écrite, mais Beaume ne l'a pas retrouvée en entier dans les pièces." ],
+  ecartee: [ "Écartée par le contrôle", "Cette phrase a été rédigée à partir d'une pièce, mais Beaume ne l'a pas retrouvée en entier dans les pièces." ],
   ajoutee: [ "Ajoutée par vous", "Un passage d'une pièce, que vous avez ajouté vous-même." ],
-  source: [ "Passage non repris", "Ce passage a été donné au modèle, qui ne l'a pas repris dans la lecture." ]
+  source: [ "Passage non repris", "Ce passage a été examiné, mais n'a pas été repris dans la lecture." ]
 };
 
 const GESTES = {
@@ -390,7 +390,7 @@ const MOTIFS = [ "Date ou chiffre faux", "Mauvaise personne", "Mal relié", "Hor
 
 const ONGLETS = [ [ "lecture", "Lecture" ], [ "pieces", "Pièces" ], [ "textes", "Textes de loi" ], [ "controle", "À contrôler" ] ];
 
-const LECTURES = [ [ "resume", "Synthèse" ], [ "essentiel", "L'essentiel" ], [ "fil", "Fil des dates" ], [ "carte", "Carte" ], [ "document", "Document" ], [ "versions", "Deux versions" ] ];
+const LECTURES = [ [ "resume", "Synthèse" ], [ "essentiel", "L'essentiel" ], [ "fil", "Chronologie" ], [ "carte", "Carte" ], [ "document", "Document" ], [ "versions", "Discordances entre pièces" ] ];
 
 const FAMILLE = {
   essentiel: "lecture",
@@ -556,7 +556,7 @@ function puces(z, L) {
     B.append(b);
   });
   const q = bouton("", () => aller("manques"), "teinte manque");
-  q.append(el("i"), el("span", "", "Il manque"), el("b", "", String(manque)));
+  q.append(el("i"), el("span", "", "Pièces annoncées non communiquées"), el("b", "", String(manque)));
   q.title = "Ce que Beaume n'a pas lu, a écarté ou n'a pas repris.";
   B.append(q);
   const bas = el("div", "sous");
@@ -910,13 +910,13 @@ function manques(z) {
   rang(nonLues, nonLues > 1 ? "pages ou pièces non lues" : "page ou pièce non lue", nonLues ? "À ouvrir vous-même." : "Tout ce qui a été confié a pu être lu.");
   rang(n("a_verifier"), "phrases à vérifier", "L'auteur du propos n'est pas clair.", "a_verifier");
   rang(n("ecartee"), "phrases écartées par le contrôle", "Non retrouvées dans les pièces. Vous pouvez en reprendre.", "ecartees");
-  rang(D.non_reprises.filter(s => !C["S:" + s]).length, "passages non repris", "Donnés au modèle, absents de la lecture. Vous pouvez en ajouter.", "non_reprises");
+  rang(D.non_reprises.filter(s => !C["S:" + s]).length, "passages non repris", "Examinés, mais absents de la lecture. Vous pouvez en ajouter.", "non_reprises");
   {
     const mm = D.mentions || {}, nm = Object.keys(mm).reduce((a, k) => a + mm[k], 0);
     if (nm) rang(nm, "mentions d'attestation mises à part", "Identité des témoins et formules légales : elles ne sont pas des faits de l'affaire.");
   }
-  rang(m.pages_sans_rien_de_retenu, "pages sans passage retenu, sur " + m.pages, "Lues, mais rien n'en a été donné au modèle. Un fait utile peut s'y trouver.", "pieces");
-  rang((D.versions || []).length, "paires à lire ensemble (deux versions)", "Deux pièces qui parlent du même jour et ne disent pas la même chose.", "versions");
+  rang(m.pages_sans_rien_de_retenu, "pages sans passage retenu, sur " + m.pages, "Lues, mais aucun passage n'a été retenu sur ces pages. Un fait utile peut s'y trouver.", "pieces");
+  rang((D.versions || []).length, "Discordances entre pièces", "Deux pièces qui parlent du même jour et ne disent pas la même chose.", "versions");
   if (D.citees) rang(((D.citees || {}).absentes || []).length, "pièces citées mais absentes du dossier", "Citées par une pièce, introuvables parmi celles confiées : liste plus bas.");
   {
     const sl = D.seconde_lecture;
@@ -956,7 +956,7 @@ function manques(z) {
   if (A.secondes) faits.push(mn + " min " + Math.round(A.secondes - 60 * mn) + " s");
   if (A.memoire_go) faits.push(String(A.memoire_go).replace(".", ",") + " Go de mémoire au plus haut");
   if (A.wattheures) faits.push(String(A.wattheures).replace(".", ",") + " wattheures (le Mac entier)");
-  if (A.appels) faits.push(A.appels + " appels au modèle " + D.modele);
+  if (A.appels) faits.push(A.appels + " consultations de l'outil de lecture " + D.modele);
   if (A.moteur) faits.push(A.moteur);
   if (A.machine) faits.push(A.machine);
   faits.push(A.sorties_hors_du_mac ? A.sorties_hors_du_mac + " connexion(s) hors du Mac" : "aucune connexion hors du Mac relevée");
@@ -984,7 +984,7 @@ function gestes(z) {
   if (cles.length) {
     z.append(el("h3", "", "Ce que Beaume en retient : des nombres, aucune phrase, aucun nom"));
     const t = el("table"), h = el("tr");
-    [ "Règle du programme", "Genre de pièce", "Erreur", "Fois" ].forEach(x => h.append(el("th", "", x)));
+    [ "Règle de sélection", "Genre de pièce", "Erreur", "Fois" ].forEach(x => h.append(el("th", "", x)));
     t.append(h);
     cles.forEach(k => {
       const r = el("tr");
@@ -1011,7 +1011,7 @@ function entete() {
   dz.textContent = chez ? "" : D.dossier;
   dz.title = chez ? "" : D.manques.pages + " pages · analysé le " + D.date;
   if (ch) ch.style.display = chez ? "none" : "";
-  document.getElementById("avance").textContent = chez ? "" : vus + " sur " + L.length + " phrases vues";
+  document.getElementById("avance").textContent = chez ? "" : vus + " sur " + L.length + " passages consultés";
   document.getElementById("exporter").style.display = chez ? "none" : "";
   document.getElementById("jauge").style.width = (L.length ? 100 * vus / L.length : 0) + "%";
   const O = document.getElementById("onglets");
@@ -1044,7 +1044,7 @@ function rendre() {
   if (cherche.trim() && ![ "accueil", "analyse", "reseau", "historique", "fiche", "regarder" ].includes(vue)) return resultats(z, L);
   if (FAMILLE[vue] === "lecture") modes(z);
   if (filtre && FAMILLE[vue] === "lecture") return filtrees(z, L);
-  if (vue === "accueil") accueil(z, L, vus); else if (vue === "essentiel") essentiel(z, L); else if (vue === "versions") versions(z, L); else if (vue === "historique") historique(z, L, vus); else if (vue === "fiche") ficheVue(z); else if (vue === "regarder") regarderVue(z); else if (vue === "analyse") analyse(z); else if (vue === "reseau") reseauVue(z); else if (vue === "document") feuille(z, L); else if (vue === "resume") resume(z, L); else if (vue === "carte") carteVue(z, L); else if (vue === "textes") textesVue(z, L); else if (vue === "fil") fil(z, L); else if (vue === "pieces") parPiece(z, L); else if (vue === "manques") manques(z); else if (vue === "gestes") gestes(z); else if (vue === "a_verifier") plate(z, "À vérifier", "Phrases dont Beaume n'a pas su dire clairement qui parle.", L.filter(p => p.e === "a_verifier"), "manques"); else if (vue === "ecartees") plate(z, "Phrases écartées", "Écrites par le modèle, non retrouvées en entier dans les pièces. Cliquez pour voir, et reprenez celles qui sont justes.", D.phrases.filter(p => p.e === "ecartee"), "manques"); else if (vue === "non_reprises") plate(z, "Passages non repris", "Passages des pièces donnés au modèle et absents de la lecture. Cliquez pour lire, et ajoutez ceux qui comptent.", D.non_reprises.filter(s => !C["S:" + s]).map(s => pseudo(s, "source")), "manques");
+  if (vue === "accueil") accueil(z, L, vus); else if (vue === "essentiel") essentiel(z, L); else if (vue === "versions") versions(z, L); else if (vue === "historique") historique(z, L, vus); else if (vue === "fiche") ficheVue(z); else if (vue === "regarder") regarderVue(z); else if (vue === "analyse") analyse(z); else if (vue === "reseau") reseauVue(z); else if (vue === "document") feuille(z, L); else if (vue === "resume") resume(z, L); else if (vue === "carte") carteVue(z, L); else if (vue === "textes") textesVue(z, L); else if (vue === "fil") fil(z, L); else if (vue === "pieces") parPiece(z, L); else if (vue === "manques") manques(z); else if (vue === "gestes") gestes(z); else if (vue === "a_verifier") plate(z, "À vérifier", "Phrases dont Beaume n'a pas su dire clairement qui parle.", L.filter(p => p.e === "a_verifier"), "manques"); else if (vue === "ecartees") plate(z, "Phrases écartées", "Reformulées, non retrouvées en entier dans les pièces. Cliquez pour voir, et reprenez celles qui sont justes.", D.phrases.filter(p => p.e === "ecartee"), "manques"); else if (vue === "non_reprises") plate(z, "Passages non repris", "Passages des pièces examinés et absents de la lecture. Cliquez pour lire, et ajoutez ceux qui comptent.", D.non_reprises.filter(s => !C["S:" + s]).map(s => pseudo(s, "source")), "manques");
 }
 
 let histoire = [];
@@ -1598,7 +1598,7 @@ function historique(z, L, vus) {
   z.append(bouton("← Vos dossiers", () => aller("accueil"), "lien"), el("h2", "annee", "Analyses déjà faites"), el("p", "note", tous.length + " analyse" + s + ". Un clic reprend là où vous en étiez."));
   tous.forEach(x => {
     const t = el("button", "rang piece");
-    t.append(el("strong", "", x.nom), el("span", "", x.pages + " pages · analysé le " + x.date), el("span", "nb", x.vues + " sur " + x.phrases + " phrases vues"));
+    t.append(el("strong", "", x.nom), el("span", "", x.pages + " pages · analysé le " + x.date), el("span", "nb", x.vues + " sur " + x.phrases + " passages consultés"));
     t.onclick = () => pont() ? ouvrirDossier(x.id) : aller("essentiel");
     R.append(t);
   });
@@ -2205,7 +2205,7 @@ function reseauVue(z) {
     return b;
   };
   const B1 = bloc("L'analyse d'un dossier est enfermée", c.tient ? "Pendant qu'il lit un dossier, Beaume travaille dans une cage de macOS : aucune connexion au réseau n'y est possible. Lors de l'enregistrement de cette démonstration (le " + c.quand.slice(8, 10) + "/" + c.quand.slice(5, 7) + "/" + c.quand.slice(0, 4) + " à " + c.quand.slice(11, 16).replace(":", " h ") + "), Beaume a tenté quatre sorties depuis cette cage : macOS les a toutes refusées." : "La cage n'a pas pu être vérifiée (" + (c.raison || "une sortie n'a pas été refusée") + "). Beaume ne lance aucune analyse sans elle.", c.tient);
-  if (a.dans_la_cage) B1.append(el("p", "t-touches", a.dans_la_cage + " analyse" + (a.dans_la_cage > 1 ? "s" : "") + " faite" + (a.dans_la_cage > 1 ? "s" : "") + " dans la cage ; Beaume y a regardé " + a.regards + " fois les connexions de ses programmes : " + a.connexions_vues + " vue" + (a.connexions_vues > 1 ? "s" : "") + "."));
+  if (a.dans_la_cage) B1.append(el("p", "t-touches", a.dans_la_cage + " analyse" + (a.dans_la_cage > 1 ? "s" : "") + " faite" + (a.dans_la_cage > 1 ? "s" : "") + " dans la cage ; Beaume y a regardé " + a.regards + " fois les connexions de ses outils : " + a.connexions_vues + " vue" + (a.connexions_vues > 1 ? "s" : "") + "."));
   B1.append(bouton("Refaire l'essai", () => {
     sorties = null;
     rendre();
@@ -2240,7 +2240,7 @@ const DIRE = {
   "connaître la machine": "Vérifier ce Mac",
   "lire le dossier": "Lire les pièces",
   "désigner les phrases utiles": "Repérer les passages utiles",
-  "choisir les sources": "Choisir les passages à donner au modèle",
+  "choisir les sources": "Choisir les passages à examiner",
   "rédiger le résumé": "Choisir et recopier les passages des pièces",
   "rendre la mémoire du modèle": "Libérer la mémoire",
   "contrôler la traçabilité": "Vérifier chaque phrase dans les pièces",
@@ -2652,7 +2652,7 @@ function versions(z, L) {
   z.append(el("h3", "", "Les demandes chiffrées des deux parties"));
   if (!T.length) z.append(el("p", "note", "Beaume n'a trouvé dans les écritures aucune phrase qui porte à la fois un montant et une demande.")); else {
     const G = el("div", "dz-regard");
-    [ [ "demande", "La partie qui demande" ], [ "défense", "La partie qui se défend" ], [ "?", "Partie non lue" ] ].forEach(([q, titre]) => {
+    [ [ "demande", "Demandeur (Demanderesse)" ], [ "défense", "Défendeur (Défenderesse pour une société)" ], [ "?", "Partie non lue" ] ].forEach(([q, titre]) => {
       const ls = T.filter(x => x.partie === q);
       if (!ls.length && q === "?") return;
       const K = el("div", "dz-cote");
@@ -2689,7 +2689,7 @@ function versions(z, L) {
     b.append(G);
     z.append(b);
   });
-  if (V.length) z.append(el("p", "note", "Proposé par programme : même date, ou même personne et même jour, et des chiffres différents ou une seule des deux phrases qui nie. Aucune paire n'est dite contradictoire : lisez les deux pièces."));
+  if (V.length) z.append(el("p", "note", "Rapprochement proposé par Beaume : même date, ou même personne et même jour, et des chiffres différents ou une seule des deux phrases qui nie. Aucune paire n'est dite contradictoire : lisez les deux pièces."));
 }
 
 function essentiel(z, L) {
