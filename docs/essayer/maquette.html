@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beaume · Maquette du dossier D1</title>
+<link rel="stylesheet" href="essayer.css">
+<link rel="stylesheet" href="maquette.css">
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html">Beaume</a>
+  <a href="app.html">Lecture enregistrée</a>
+  <a href="avis.html?avis=1">Donner mon avis</a>
+</header>
+<main>
+  <aside class="avertissement" aria-label="Statut de la maquette" data-avertissement></aside>
+  <h1>Maquette du dossier D1</h1>
+  <p class="chapeau">Ferrandou c. Brévalis Logistique · dossier fictif</p>
+  <nav class="navigation" aria-label="Sommaire">
+    <a href="#classement">Classement</a>
+    <a href="#chronologie">Chronologie</a>
+    <a href="#rapprochements">Rapprochements à examiner</a>
+    <a href="#bordereaux">Bordereaux</a>
+  </nav>
+  <section id="classement">
+    <div class="en-tete">
+      <h2 id="titre-lecture">L’essentiel</h2>
+      <button class="bouton second" id="lecture" type="button" aria-pressed="false">Tous les passages</button>
+    </div>
+    <div id="sujets"></div>
+  </section>
+  <section id="chronologie">
+    <h2>Chronologie des documents</h2>
+    <p class="discret">Chaque document est rangé à sa propre date ou à la période qu’il couvre si aucune date d’acte n’y figure.</p>
+    <div id="dates"></div>
+  </section>
+  <section id="rapprochements">
+    <h2>Rapprochements à examiner</h2>
+    <div id="paires"></div>
+  </section>
+  <section id="bordereaux">
+    <h2>Bordereaux</h2>
+    <div id="listes"></div>
+  </section>
+</main>
+<dialog id="confrontation" aria-labelledby="titre-confrontation">
+  <div class="en-tete">
+    <h2 id="titre-confrontation"></h2>
+    <form method="dialog"><button class="bouton second" autofocus>Fermer</button></form>
+  </div>
+  <p class="avertissement" data-avertissement></p>
+  <div class="cotes"></div>
+</dialog>
+<script type="application/json" id="maquette-donnees">{
+  "version": 1,
+  "dossier": "D1",
+  "avertissement": "Maquette de la prochaine version, préparée à la main pour recueillir votre avis. Elle n'est pas encore produite par Beaume.",
+  "notes": [
+    "Les extraits du tableau passages sont recopiés des PDF, avec seulement les retours à la ligne normalisés. Les titres, types et dates ISO sont des repères éditoriaux.",
+    "Les dates ci-dessous datent les documents. La date d’un fait mentionné est conservée dans la citation. Une date au mois ou une période reste affichée à cette précision.",
+    "L’ordre des catégories distingue les actes et documents, les témoignages et les écritures. Il ne préjuge pas de la valeur probante.",
+    "Le dispositif fixe les demandes. Les montants expliqués dans les motifs sont référencés à part, même lorsque le dispositif reprend un de ces montants."
+  ],
+  "sujets": [
+    {
+      "id": "relation",
+      "titre": "Relation de travail et salaire",
+      "passages": [
+        "contrat",
+        "avenant",
+        "promotion",
+        "salaire",
+        "certificat",
+        "france-travail"
+      ]
+    },
+    {
+      "id": "procedure",
+      "titre": "Procédure de licenciement",
+      "passages": [
+        "convocation",
+        "mise-a-pied",
+        "entretien",
+        "lettre-entretien",
+        "lettre",
+        "reception",
+        "b-date"
+      ]
+    },
+    {
+      "id": "heures",
+      "titre": "Heures supplémentaires",
+      "passages": [
+        "courriel",
+        "planning",
+        "releve",
+        "temoin-heures",
+        "moyen-heures-salarie",
+        "moyen-heures-societe",
+        "methode-heures",
+        "d-heures",
+        "b-heures"
+      ]
+    },
+    {
+      "id": "faute",
+      "titre": "Faute grave et licenciement",
+      "passages": [
+        "rapport",
+        "reunion",
+        "grief",
+        "temoin-faute",
+        "moyen-faute-salarie",
+        "d-lic",
+        "b-faute"
+      ]
+    },
+    {
+      "id": "indemnites",
+      "titre": "Indemnités",
+      "passages": [
+        "motifs-salarie",
+        "motifs-societe",
+        "motifs-preavis",
+        "d-mise",
+        "d-preavis",
+        "d-legal",
+        "d-dommages",
+        "d-frais",
+        "d-suite",
+        "b-rejet",
+        "b-salaire",
+        "b-preavis",
+        "b-legal",
+        "b-dommages",
+        "b-frais",
+        "b-depens"
+      ]
+    }
+  ],
+  "passages": {
+    "date-piece-01": {
+      "source": "piece-01",
+      "page": 1,
+      "extrait": "Fait à Valcourt, le 2 mai 2018",
+      "type": "Date du document"
+    },
+    "date-piece-02": {
+      "source": "piece-02",
+      "page": 1,
+      "extrait": "Valcourt, le 1er septembre 2022",
+      "type": "Date du document"
+    },
+    "date-piece-03": {
+      "source": "piece-03",
+      "page": 1,
+      "extrait": "Période : octobre 2024 à janvier 2025",
+      "type": "Date du document"
+    },
+    "date-piece-04": {
+      "source": "piece-04",
+      "page": 1,
+      "extrait": "Valcourt, janvier 2025",
+      "type": "Date du document"
+    },
+    "date-piece-05": {
+      "source": "piece-05",
+      "page": 1,
+      "extrait": "Date : lundi 18 novembre 2024 21:47",
+      "type": "Date du document"
+    },
+    "date-piece-06": {
+      "source": "piece-06",
+      "page": 1,
+      "extrait": "Date : mardi 28 janvier 2025 07:12",
+      "type": "Date du document"
+    },
+    "date-piece-07": {
+      "source": "piece-07",
+      "page": 1,
+      "extrait": "Valcourt, le 5 février 2025",
+      "type": "Date du document"
+    },
+    "date-piece-08": {
+      "source": "piece-08",
+      "page": 1,
+      "extrait": "Valcourt, le 17 février 2025",
+      "type": "Date du document"
+    },
+    "date-piece-09": {
+      "source": "piece-09",
+      "page": 1,
+      "extrait": "Valcourt, le 14 mars 2025",
+      "type": "Date du document"
+    },
+    "date-piece-10": {
+      "source": "piece-10",
+      "page": 1,
+      "extrait": "Cachet du bureau de distribution de Valcourt apposé le 17/03/2025",
+      "type": "Date du document"
+    },
+    "date-piece-11": {
+      "source": "piece-11",
+      "page": 1,
+      "extrait": "Fait à Valcourt, le 12 avril 2025",
+      "type": "Date du document"
+    },
+    "date-piece-12": {
+      "source": "piece-12",
+      "page": 1,
+      "extrait": "Fait à Valcourt, le 15 avril 2025",
+      "type": "Date du document"
+    },
+    "date-piece-13": {
+      "source": "piece-13",
+      "page": 1,
+      "extrait": "Valcourt, le 14 mars 2025",
+      "type": "Date du document"
+    },
+    "date-piece-adverse-01": {
+      "source": "piece-adverse-01",
+      "page": 1,
+      "extrait": "Valcourt, janvier 2025",
+      "type": "Date du document"
+    },
+    "date-piece-adverse-02": {
+      "source": "piece-adverse-02",
+      "page": 1,
+      "extrait": "Établie à Valcourt, le 1er septembre 2022",
+      "type": "Date du document"
+    },
+    "date-piece-adverse-03": {
+      "source": "piece-adverse-03",
+      "page": 1,
+      "extrait": "Valcourt, le 12 novembre 2024",
+      "type": "Date du document"
+    },
+    "date-piece-adverse-04": {
+      "source": "piece-adverse-04",
+      "page": 1,
+      "extrait": "Extraction réalisée le 10 février 2025 par le service des ressources humaines.",
+      "type": "Date du document"
+    },
+    "date-piece-adverse-05": {
+      "source": "piece-adverse-05",
+      "page": 1,
+      "extrait": "Valcourt, le 4 février 2025",
+      "type": "Date du document"
+    },
+    "date-piece-adverse-06": {
+      "source": "piece-adverse-06",
+      "page": 1,
+      "extrait": "Fait à Valcourt, le 20 février 2025",
+      "type": "Date du document"
+    },
+    "date-piece-adverse-07": {
+      "source": "piece-adverse-07",
+      "page": 1,
+      "extrait": "Fait à Valcourt, le 21 février 2025",
+      "type": "Date du document"
+    },
+    "date-piece-adverse-08": {
+      "source": "piece-adverse-08",
+      "page": 1,
+      "extrait": "Valcourt, le 3 février 2025",
+      "type": "Date du document"
+    },
+    "date-piece-adverse-10": {
+      "source": "piece-adverse-10",
+      "page": 1,
+      "extrait": "Fait à Valcourt, le 24 janvier 2025",
+      "type": "Date du document"
+    },
+    "date-piece-adverse-11": {
+      "source": "piece-adverse-11",
+      "page": 1,
+      "extrait": "Fait à Valcourt, le 1er mars 2021",
+      "type": "Date du document"
+    },
+    "date-conclusions-demandeur": {
+      "source": "conclusions-demandeur",
+      "page": 1,
+      "extrait": "Valcourt, le 6 octobre 2025",
+      "type": "Date du document"
+    },
+    "date-conclusions-defenderesse": {
+      "source": "conclusions-defenderesse",
+      "page": 1,
+      "extrait": "Valcourt, le 3 novembre 2025",
+      "type": "Date du document"
+    },
+    "contrat": {
+      "source": "piece-01",
+      "page": 1,
+      "extrait": "Le présent contrat prend effet le 2 mai 2018.",
+      "type": "Acte ou document",
+      "essentiel": true
+    },
+    "avenant": {
+      "source": "piece-02",
+      "page": 1,
+      "extrait": "Il est rappelé que M. Ferrandou a été engagé par contrat à durée indéterminée à effet du 2 mai 2018 en qualité de préparateur de commandes.",
+      "type": "Acte ou document",
+      "essentiel": true,
+      "image": "maquette-pages/avenant.png"
+    },
+    "promotion": {
+      "source": "piece-02",
+      "page": 1,
+      "extrait": "À compter du 1er septembre 2022, M. Ferrandou est promu chef d'équipe logistique, statut agent de maîtrise.",
+      "type": "Acte ou document",
+      "essentiel": true
+    },
+    "salaire": {
+      "source": "piece-02",
+      "page": 1,
+      "extrait": "Le salaire mensuel brut de base est porté à 2 640,00 euros pour 151,67 heures.",
+      "type": "Acte ou document",
+      "essentiel": true
+    },
+    "certificat": {
+      "source": "piece-13",
+      "page": 1,
+      "extrait": "Nous certifions que M. Damien Ferrandou a été employé du 2 mai 2019 au 14 mars 2025 en qualité de chef d'équipe logistique.",
+      "type": "Acte ou document",
+      "essentiel": true,
+      "image": "maquette-pages/certificat.png"
+    },
+    "france-travail": {
+      "source": "piece-13",
+      "page": 1,
+      "extrait": "Date d'entrée dans l'entreprise : 02/05/2019",
+      "type": "Acte ou document",
+      "essentiel": false,
+      "image": "maquette-pages/france-travail.png"
+    },
+    "convocation": {
+      "source": "piece-07",
+      "page": 1,
+      "extrait": "Nous vous convoquons à un entretien préalable qui se tiendra le lundi 17 février 2025 à 10 h 00, dans le bureau de la direction du site.",
+      "type": "Acte ou document",
+      "essentiel": true,
+      "image": "maquette-pages/convocation.png"
+    },
+    "mise-a-pied": {
+      "source": "piece-07",
+      "page": 1,
+      "extrait": "Compte tenu de la nature des faits reprochés et de leur gravité, nous vous notifions par la présente votre mise à pied à titre conservatoire, à effet immédiat, dans l'attente de la décision définitive qui sera prise à l'issue de la procédure.",
+      "type": "Acte ou document",
+      "essentiel": false
+    },
+    "entretien": {
+      "source": "piece-08",
+      "page": 1,
+      "extrait": "L'entretien s'est tenu le lundi 17 février 2025 dans le bureau de la direction du site, de 10 h 05 à 11 h 20.",
+      "type": "Attestation ou témoignage",
+      "essentiel": true,
+      "image": "maquette-pages/entretien.png"
+    },
+    "lettre-entretien": {
+      "source": "piece-09",
+      "page": 1,
+      "extrait": "Lors de l'entretien préalable qui s'est tenu le 14 février 2025, vous n'avez fourni aucune explication satisfaisante.",
+      "type": "Acte ou document",
+      "essentiel": true,
+      "image": "maquette-pages/lettre-entretien.png"
+    },
+    "lettre": {
+      "source": "piece-09",
+      "page": 1,
+      "extrait": "Votre licenciement prend donc effet à la date d'envoi de la présente lettre, soit le 14 mars 2025, sans préavis ni indemnité de licenciement.",
+      "type": "Acte ou document",
+      "essentiel": true
+    },
+    "reception": {
+      "source": "piece-10",
+      "page": 1,
+      "extrait": "Date de distribution : 17/03/2025",
+      "type": "Acte ou document",
+      "essentiel": true
+    },
+    "courriel": {
+      "source": "piece-06",
+      "page": 1,
+      "extrait": "Je compte sur chacun de vous pour rester après la fin de poste aussi longtemps que nécessaire.",
+      "type": "Acte ou document",
+      "essentiel": true
+    },
+    "planning": {
+      "source": "piece-adverse-04",
+      "page": 1,
+      "extrait": "Extraction du logiciel de planification du site de Valcourt, relative à l'équipe du matin dirigée par M. Damien Ferrandou, chef d'équipe logistique, pour la période comprise entre la semaine du 7 octobre 2024 et la semaine du 20 janvier 2025.",
+      "type": "Acte ou document",
+      "essentiel": false
+    },
+    "releve": {
+      "source": "piece-04",
+      "page": 1,
+      "extrait": "Je certifie que ce relevé est conforme aux mentions portées chaque jour sur mon carnet et qu'il reflète exactement les heures que j'ai effectuées pendant la période considérée.",
+      "type": "Écrit du salarié",
+      "essentiel": false
+    },
+    "temoin-heures": {
+      "source": "piece-12",
+      "page": 1,
+      "extrait": "Depuis octobre 2024, M. Ferrandou restait presque tous les jours jusqu'à 15 h 30 ou 16 h",
+      "type": "Attestation ou témoignage",
+      "essentiel": true
+    },
+    "moyen-heures-salarie": {
+      "source": "conclusions-demandeur",
+      "page": 4,
+      "extrait": "Entre le 7 octobre 2024 et le 26 janvier 2025, M. Ferrandou a accompli 96 heures supplémentaires qui ne lui ont pas été payées (pièces n° 4, 6 et 12).",
+      "type": "Moyens des parties",
+      "essentiel": true
+    },
+    "moyen-heures-societe": {
+      "source": "conclusions-defenderesse",
+      "page": 4,
+      "extrait": "Les heures supplémentaires réellement effectuées et validées, soit 2 heures en novembre 2024 et 4 heures en janvier 2025, ont été régulièrement payées et majorées de 25 % (pièce adverse n° 3).",
+      "type": "Moyens des parties",
+      "essentiel": true
+    },
+    "methode-heures": {
+      "source": "conclusions-demandeur",
+      "page": 4,
+      "extrait": "Au taux horaire de 17,41 euros majoré de 25 %, soit 21,76 euros, les 96 heures supplémentaires représentent un rappel de salaire de 2 088,96 euros bruts, outre 208,90 euros de congés payés afférents.",
+      "type": "Montants expliqués dans les motifs",
+      "essentiel": false
+    },
+    "rapport": {
+      "source": "piece-adverse-05",
+      "page": 1,
+      "extrait": "Chute d'une palette de 480 kg depuis les fourches d'un chariot élévateur, lors d'un déplacement de la palette sur le quai.",
+      "type": "Acte ou document",
+      "essentiel": false
+    },
+    "reunion": {
+      "source": "piece-adverse-08",
+      "page": 1,
+      "extrait": "Réunion du lundi 3 février 2025, de 14 h 00 à 15 h 10, salle de réunion du bâtiment B. Présents : M. Laurent Pibrac, directeur du site ; M. Hervé Castagnet, responsable QHSE ; M. Damien Ferrandou",
+      "type": "Acte ou document",
+      "essentiel": true
+    },
+    "grief": {
+      "source": "piece-09",
+      "page": 1,
+      "extrait": "Le 3 février 2025, vers 14 h 30, vous avez demandé à M. Lucas Pelloquin, salarié intérimaire non titulaire du CACES, de conduire un chariot élévateur pour dégager une palette sur le quai n° 4.",
+      "type": "Acte ou document",
+      "essentiel": true
+    },
+    "temoin-faute": {
+      "source": "piece-adverse-06",
+      "page": 1,
+      "extrait": "Le lundi 3 février 2025, vers 14 h 30, sur le quai n° 4, j'ai vu M. Ferrandou demander à M. Pelloquin de prendre le chariot pour dégager la palette.",
+      "type": "Attestation ou témoignage",
+      "essentiel": true
+    },
+    "moyen-faute-salarie": {
+      "source": "conclusions-demandeur",
+      "page": 3,
+      "extrait": "Le rapport d'incident se borne à relayer que, selon M. Brunerie, l'ordre aurait été donné par M. Ferrandou (pièce adverse n° 5).",
+      "type": "Moyens des parties",
+      "essentiel": false
+    },
+    "motifs-salarie": {
+      "source": "conclusions-demandeur",
+      "page": 4,
+      "extrait": "Le salaire mensuel brut moyen des douze derniers mois, heures supplémentaires comprises, s'établit à 2 912,40 euros.",
+      "type": "Montants expliqués dans les motifs",
+      "essentiel": true
+    },
+    "motifs-societe": {
+      "source": "conclusions-defenderesse",
+      "page": 4,
+      "extrait": "Le salaire de référence s'établit à 2 640,00 euros bruts mensuels.",
+      "type": "Montants expliqués dans les motifs",
+      "essentiel": true
+    },
+    "motifs-preavis": {
+      "source": "conclusions-demandeur",
+      "page": 5,
+      "extrait": "Sur la base du salaire de référence de 2 912,40 euros, il lui est dû 5 824,80 euros, outre 582,48 euros de congés payés afférents.",
+      "type": "Montants expliqués dans les motifs",
+      "essentiel": false
+    },
+    "d-lic": {
+      "source": "conclusions-demandeur",
+      "page": 5,
+      "extrait": "DIRE ET JUGER que le licenciement de M. Damien Ferrandou est dépourvu de cause réelle et sérieuse et que la faute grave n'est pas établie ; en conséquence, CONDAMNER la SAS Brévalis Logistique à lui payer les sommes suivantes :",
+      "type": "Dispositif",
+      "essentiel": true,
+      "partie": "Demandeur",
+      "rang": "principale"
+    },
+    "d-mise": {
+      "source": "conclusions-demandeur",
+      "page": 5,
+      "extrait": "3 455,12 euros à titre de rappel de salaire, outre 345,51 euros de congés payés afférents. Sur l'indemnité compensatrice de préavis. En application de l'article L. 1234-1 du code du travail, et eu égard à son statut d'agent de maîtrise et à son ancienneté de plus de deux ans, M. Ferrandou avait droit à un préavis de deux mois. Aux termes de l'article L. 1234-5 du même code, l'inexécution du préavis, lorsque le salarié n'est pas à l'origine de cette inexécution, ouvre droit à une indemnité compensatrice égale aux salaires et avantages qu'il aurait perçus s'il avait accompli son travail. Sur la base du salaire de référence de 2 912,40 euros, il lui est dû 5 824,80 euros, outre 582,48 euros de congés payés afférents. Sur l'indemnité légale de licenciement. L'article L. 1234-9 du code du travail ouvre droit à une indemnité de licenciement au salarié titulaire d'un contrat à durée indéterminée, licencié avant d'avoir commis une faute grave, dès lors qu'il justifie de huit mois d'ancienneté ininterrompue. M. Ferrandou, entré le 2 mai 2018, justifie de près de sept années d'ancienneté à la date de la rupture. L'indemnité légale lui est due à hauteur de 5 120,64 euros. Sur l'indemnité pour licenciement sans cause réelle et sérieuse. Selon l'article L. 1235-3 du code du travail, si le licenciement survient pour une cause qui n'est pas réelle et sérieuse, le juge octroie au salarié une indemnité à la charge de l'employeur, dont le montant est compris entre des montants minimaux et maximaux fixés selon l'ancienneté. Pour une ancienneté de six années complètes, le barème prévoit une indemnité comprise entre trois et sept mois de salaire. M. Ferrandou, âgé de 38 ans, a perdu un emploi qu'il occupait depuis près de sept ans, dans un bassin d'emploi où les postes d'encadrement logistique sont rares. La rupture, prononcée pour faute grave, a entaché sa recherche d'emploi. Il sollicite en conséquence l'indemnisation maximale, soit sept mois de salaire sur la base du salaire de référence de 2 912,40 euros, soit 20 386,80 euros. E. Sur l'article 700 du code de procédure civile et les dépens Il serait inéquitable de laisser à la charge de M. Ferrandou les frais irrépétibles qu'il a dû exposer pour faire valoir ses droits. Il sera fait application de l'article 700 du code de procédure civile à hauteur de 3 000,00 euros. La société Brévalis Logistique, qui succombera, sera en outre condamnée aux dépens de l'instance. PAR CES MOTIFS Vu les articles L. 1232-6, L. 1234-1, L. 1234-5, L. 1234-9, L. 1235-3 et L. 3171-4 du code du travail, Vu l'article 700 du code de procédure civile, Vu les pièces versées aux débats, il est demandé au Conseil de prud'hommes de Valcourt, section commerce, de : DIRE ET JUGER que le licenciement de M. Damien Ferrandou est dépourvu de cause réelle et sérieuse et que la faute grave n'est pas établie ; en conséquence, CONDAMNER la SAS Brévalis Logistique à lui payer les sommes suivantes : • 3 455,12 euros à titre de rappel de salaire pendant la mise à pied conservatoire, outre 345,51 euros de congés payés afférents ;",
+      "type": "Dispositif",
+      "essentiel": true,
+      "partie": "Demandeur",
+      "rang": "principale"
+    },
+    "d-preavis": {
+      "source": "conclusions-demandeur",
+      "page": 5,
+      "extrait": "5 824,80 euros à titre d'indemnité compensatrice de préavis, outre 582,48 euros de congés payés afférents ;",
+      "type": "Dispositif",
+      "essentiel": true,
+      "partie": "Demandeur",
+      "rang": "principale"
+    },
+    "d-legal": {
+      "source": "conclusions-demandeur",
+      "page": 5,
+      "extrait": "5 120,64 euros à titre d'indemnité légale de licenciement ;",
+      "type": "Dispositif",
+      "essentiel": true,
+      "partie": "Demandeur",
+      "rang": "principale"
+    },
+    "d-dommages": {
+      "source": "conclusions-demandeur",
+      "page": 5,
+      "extrait": "20 386,80 euros à titre de dommages et intérêts pour licenciement sans cause réelle et sérieuse (article L. 1235-3 du code du travail) ;",
+      "type": "Dispositif",
+      "essentiel": true,
+      "partie": "Demandeur",
+      "rang": "principale"
+    },
+    "d-heures": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "2 088,96 euros à titre de rappel d'heures supplémentaires (96 heures), outre 208,90 euros de congés payés afférents ;",
+      "type": "Dispositif",
+      "essentiel": true,
+      "partie": "Demandeur",
+      "rang": "principale"
+    },
+    "d-frais": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "3 000,00 euros au titre de l'article 700 du code de procédure civile ;",
+      "type": "Dispositif",
+      "essentiel": false,
+      "partie": "Demandeur",
+      "rang": "principale"
+    },
+    "d-suite": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "DIRE que les condamnations de nature salariale porteront intérêts au taux légal à compter de la saisine du conseil de prud'hommes, et que les autres condamnations porteront intérêts à compter du jugement à intervenir. ORDONNER la remise de documents de fin de contrat rectifiés. DÉBOUTER la SAS Brévalis Logistique de l'ensemble de ses demandes, fins et conclusions. CONDAMNER la SAS Brévalis Logistique aux entiers dépens.",
+      "type": "Dispositif",
+      "essentiel": false,
+      "partie": "Demandeur",
+      "rang": "principale"
+    },
+    "b-faute": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Dire et juger que le licenciement de M. Damien Ferrandou repose sur une faute grave ;",
+      "type": "Dispositif",
+      "essentiel": true,
+      "partie": "Défenderesse",
+      "rang": "principale"
+    },
+    "b-date": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Dire et juger que la mention de la date du 14 février 2025 dans la lettre de licenciement procède d'une simple erreur de plume, sans incidence sur la régularité de la procédure ;",
+      "type": "Dispositif",
+      "essentiel": true,
+      "partie": "Défenderesse",
+      "rang": "principale"
+    },
+    "b-heures": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Dire et juger que M. Ferrandou ne rapporte pas la preuve d'heures supplémentaires non payées ;",
+      "type": "Dispositif",
+      "essentiel": true,
+      "partie": "Défenderesse",
+      "rang": "principale"
+    },
+    "b-rejet": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Débouter M. Damien Ferrandou de l'ensemble de ses demandes, fins et conclusions ;",
+      "type": "Dispositif",
+      "essentiel": false,
+      "partie": "Défenderesse",
+      "rang": "principale"
+    },
+    "b-salaire": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Fixer le salaire de référence à 2 640,00 euros bruts mensuels ;",
+      "type": "Dispositif",
+      "essentiel": true,
+      "partie": "Défenderesse",
+      "rang": "subsidiaire"
+    },
+    "b-preavis": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Limiter l'indemnité compensatrice de préavis à la somme de 5 280,00 euros, outre 528,00 euros de congés payés afférents ;",
+      "type": "Dispositif",
+      "essentiel": false,
+      "partie": "Défenderesse",
+      "rang": "subsidiaire"
+    },
+    "b-legal": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Limiter l'indemnité légale de licenciement à la somme de 4 641,70 euros ;",
+      "type": "Dispositif",
+      "essentiel": false,
+      "partie": "Défenderesse",
+      "rang": "subsidiaire"
+    },
+    "b-dommages": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Limiter les dommages et intérêts à trois mois de salaire, soit la somme de 7 920,00 euros ;",
+      "type": "Dispositif",
+      "essentiel": true,
+      "partie": "Défenderesse",
+      "rang": "subsidiaire"
+    },
+    "b-frais": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Condamner M. Damien Ferrandou à verser à la SAS Brévalis Logistique la somme de 2 500,00 euros au titre de l'article 700 du code de procédure civile ;",
+      "type": "Dispositif",
+      "essentiel": false,
+      "partie": "Défenderesse",
+      "rang": "en tout état de cause"
+    },
+    "b-depens": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Condamner M. Damien Ferrandou aux entiers dépens.",
+      "type": "Dispositif",
+      "essentiel": false,
+      "partie": "Défenderesse",
+      "rang": "en tout état de cause"
+    },
+    "anciennete-paie": {
+      "source": "piece-03",
+      "page": 1,
+      "extrait": "Il est entré dans l'entreprise le 2 mai 2018."
+    },
+    "bordereau-piece-01": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 1 : Contrat de travail à durée indéterminée du 2 mai 2018"
+    },
+    "bordereau-piece-02": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 2 : Avenant n° 1 au contrat de travail du 1er septembre 2022"
+    },
+    "bordereau-piece-03": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 3 : Bulletins de paie d'octobre 2024 à janvier 2025"
+    },
+    "bordereau-piece-04": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 4 : Relevé des heures de travail tenu par M. Ferrandou (7 octobre 2024 – 26 janvier 2025)"
+    },
+    "bordereau-piece-05": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 5 : Courriel de M. Ferrandou à Mme Daunis du 18 novembre 2024"
+    },
+    "bordereau-piece-06": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 6 : Courriel de M. Pibrac aux chefs d'équipe du 28 janvier 2025"
+    },
+    "bordereau-piece-07": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 7 : Lettre de convocation à entretien préalable avec mise à pied conservatoire du 5 février 2025"
+    },
+    "bordereau-piece-08": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 8 : Compte rendu de l'entretien préalable du 17 février 2025 établi par M. Vialaneix, conseiller du salarié"
+    },
+    "bordereau-piece-09": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 9 : Lettre de licenciement du 14 mars 2025"
+    },
+    "bordereau-piece-10": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 10 : Avis de réception de la lettre recommandée de licenciement"
+    },
+    "bordereau-piece-11": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 11 : Attestation de M. Kévin Albaret"
+    },
+    "bordereau-piece-12": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 12 : Attestation de Mme Sophie Lachaux"
+    },
+    "bordereau-piece-13": {
+      "source": "conclusions-demandeur",
+      "page": 6,
+      "extrait": "Pièce n° 13 : Certificat de travail et attestation destinée à France Travail"
+    },
+    "bordereau-piece-adverse-01": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Pièce n° 1 : Organigramme du site de Valcourt (janvier 2025)"
+    },
+    "bordereau-piece-adverse-02": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Pièce n° 2 : Fiche de poste de chef d'équipe logistique signée le 1er septembre 2022"
+    },
+    "bordereau-piece-adverse-03": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Pièce n° 3 : Avertissement du 12 novembre 2024"
+    },
+    "bordereau-piece-adverse-04": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Pièce n° 4 : Planning de l'équipe du matin (octobre 2024 – janvier 2025)"
+    },
+    "bordereau-piece-adverse-05": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Pièce n° 5 : Rapport d'incident du 3 février 2025"
+    },
+    "bordereau-piece-adverse-06": {
+      "source": "conclusions-defenderesse",
+      "page": 5,
+      "extrait": "Pièce n° 6 : Attestation de M. Yannick Brunerie"
+    },
+    "bordereau-piece-adverse-07": {
+      "source": "conclusions-defenderesse",
+      "page": 6,
+      "extrait": "Pièce n° 7 : Attestation de Mme Élise Tardieu"
+    },
+    "bordereau-piece-adverse-08": {
+      "source": "conclusions-defenderesse",
+      "page": 6,
+      "extrait": "Pièce n° 8 : Compte rendu de la réunion sécurité du 3 février 2025"
+    },
+    "bordereau-piece-adverse-09": {
+      "source": "conclusions-defenderesse",
+      "page": 6,
+      "extrait": "Pièce n° 9 : Procès-verbal de visionnage des images de vidéosurveillance du quai n° 4 du 3 février 2025"
+    },
+    "bordereau-piece-adverse-10": {
+      "source": "conclusions-defenderesse",
+      "page": 6,
+      "extrait": "Pièce n° 10 : Contrat de mise à disposition de M. Lucas Pelloquin (Tempora Emploi)"
+    },
+    "bordereau-piece-adverse-11": {
+      "source": "conclusions-defenderesse",
+      "page": 6,
+      "extrait": "Pièce n° 11 : Extrait du règlement intérieur (article 14 — conduite des engins de manutention)"
+    },
+    "signature": {
+      "source": "piece-08",
+      "page": 2,
+      "extrait": "Gérard Vialaneix Conseiller du salarié Signature :"
+    },
+    "entete": {
+      "source": "conclusions-demandeur",
+      "page": 1,
+      "extrait": "CONSEIL DE PRUD'HOMMES DE VALCOURT SECTION COMMERCE RG n° F 25/00187"
+    },
+    "pied": {
+      "source": "piece-09",
+      "page": 1,
+      "extrait": "Document fictif - dossier de démonstration D1 - ne correspond à aucune affaire réelle - page 1/2"
+    }
+  },
+  "sources": {
+    "piece-01": {
+      "titre": "Contrat de travail",
+      "référence": "Pièce n° 1",
+      "pdf": "pieces/piece-01.pdf",
+      "date": "2018-05-02",
+      "date_source": "date-piece-01"
+    },
+    "piece-02": {
+      "titre": "Avenant au contrat de travail",
+      "référence": "Pièce n° 2",
+      "pdf": "pieces/piece-02.pdf",
+      "date": "2022-09-01",
+      "date_source": "date-piece-02"
+    },
+    "piece-03": {
+      "titre": "Bulletins de paie",
+      "référence": "Pièce n° 3",
+      "pdf": "pieces/piece-03.pdf",
+      "date": "2024-10/2025-01",
+      "date_source": "date-piece-03"
+    },
+    "piece-04": {
+      "titre": "Relevé des heures",
+      "référence": "Pièce n° 4",
+      "pdf": "pieces/piece-04.pdf",
+      "date": "2025-01",
+      "date_source": "date-piece-04"
+    },
+    "piece-05": {
+      "titre": "Courriel du salarié",
+      "référence": "Pièce n° 5",
+      "pdf": "pieces/piece-05.pdf",
+      "date": "2024-11-18",
+      "date_source": "date-piece-05"
+    },
+    "piece-06": {
+      "titre": "Courriel du directeur du site",
+      "référence": "Pièce n° 6",
+      "pdf": "pieces/piece-06.pdf",
+      "date": "2025-01-28",
+      "date_source": "date-piece-06"
+    },
+    "piece-07": {
+      "titre": "Convocation à l’entretien préalable",
+      "référence": "Pièce n° 7",
+      "pdf": "pieces/piece-07.pdf",
+      "date": "2025-02-05",
+      "date_source": "date-piece-07"
+    },
+    "piece-08": {
+      "titre": "Compte rendu de l’entretien préalable",
+      "référence": "Pièce n° 8",
+      "pdf": "pieces/piece-08.pdf",
+      "date": "2025-02-17",
+      "date_source": "date-piece-08"
+    },
+    "piece-09": {
+      "titre": "Lettre de licenciement",
+      "référence": "Pièce n° 9",
+      "pdf": "pieces/piece-09.pdf",
+      "date": "2025-03-14",
+      "date_source": "date-piece-09"
+    },
+    "piece-10": {
+      "titre": "Avis de réception",
+      "référence": "Pièce n° 10",
+      "pdf": "pieces/piece-10.pdf",
+      "date": "2025-03-17",
+      "date_source": "date-piece-10"
+    },
+    "piece-11": {
+      "titre": "Attestation de Kévin Albaret",
+      "référence": "Pièce n° 11",
+      "pdf": "pieces/piece-11.pdf",
+      "date": "2025-04-12",
+      "date_source": "date-piece-11"
+    },
+    "piece-12": {
+      "titre": "Attestation de Sophie Lachaux",
+      "référence": "Pièce n° 12",
+      "pdf": "pieces/piece-12.pdf",
+      "date": "2025-04-15",
+      "date_source": "date-piece-12"
+    },
+    "piece-13": {
+      "titre": "Certificat de travail et attestation France Travail",
+      "référence": "Pièce n° 13",
+      "pdf": "pieces/piece-13.pdf",
+      "date": "2025-03-14",
+      "date_source": "date-piece-13"
+    },
+    "piece-adverse-01": {
+      "titre": "Organigramme du site",
+      "référence": "Pièce adverse n° 1",
+      "pdf": "pieces/piece-adverse-01.pdf",
+      "date": "2025-01",
+      "date_source": "date-piece-adverse-01"
+    },
+    "piece-adverse-02": {
+      "titre": "Fiche de poste",
+      "référence": "Pièce adverse n° 2",
+      "pdf": "pieces/piece-adverse-02.pdf",
+      "date": "2022-09-01",
+      "date_source": "date-piece-adverse-02"
+    },
+    "piece-adverse-03": {
+      "titre": "Avertissement",
+      "référence": "Pièce adverse n° 3",
+      "pdf": "pieces/piece-adverse-03.pdf",
+      "date": "2024-11-12",
+      "date_source": "date-piece-adverse-03"
+    },
+    "piece-adverse-04": {
+      "titre": "Planning de l’équipe du matin",
+      "référence": "Pièce adverse n° 4",
+      "pdf": "pieces/piece-adverse-04.pdf",
+      "date": "2025-02-10",
+      "date_source": "date-piece-adverse-04"
+    },
+    "piece-adverse-05": {
+      "titre": "Rapport d’incident",
+      "référence": "Pièce adverse n° 5",
+      "pdf": "pieces/piece-adverse-05.pdf",
+      "date": "2025-02-04",
+      "date_source": "date-piece-adverse-05"
+    },
+    "piece-adverse-06": {
+      "titre": "Attestation de Yannick Brunerie",
+      "référence": "Pièce adverse n° 6",
+      "pdf": "pieces/piece-adverse-06.pdf",
+      "date": "2025-02-20",
+      "date_source": "date-piece-adverse-06"
+    },
+    "piece-adverse-07": {
+      "titre": "Attestation d’Élise Tardieu",
+      "référence": "Pièce adverse n° 7",
+      "pdf": "pieces/piece-adverse-07.pdf",
+      "date": "2025-02-21",
+      "date_source": "date-piece-adverse-07"
+    },
+    "piece-adverse-08": {
+      "titre": "Compte rendu de la réunion sécurité",
+      "référence": "Pièce adverse n° 8",
+      "pdf": "pieces/piece-adverse-08.pdf",
+      "date": "2025-02-03",
+      "date_source": "date-piece-adverse-08"
+    },
+    "piece-adverse-10": {
+      "titre": "Contrat de mise à disposition",
+      "référence": "Pièce adverse n° 10",
+      "pdf": "pieces/piece-adverse-10.pdf",
+      "date": "2025-01-24",
+      "date_source": "date-piece-adverse-10"
+    },
+    "piece-adverse-11": {
+      "titre": "Extrait du règlement intérieur",
+      "référence": "Pièce adverse n° 11",
+      "pdf": "pieces/piece-adverse-11.pdf",
+      "date": "2021-03-01",
+      "date_source": "date-piece-adverse-11"
+    },
+    "conclusions-demandeur": {
+      "titre": "Conclusions du demandeur",
+      "référence": "Conclusions du demandeur",
+      "pdf": "pieces/conclusions-demandeur.pdf",
+      "date": "2025-10-06",
+      "date_source": "date-conclusions-demandeur"
+    },
+    "conclusions-defenderesse": {
+      "titre": "Conclusions de la défenderesse",
+      "référence": "Conclusions de la défenderesse",
+      "pdf": "pieces/conclusions-defenderesse.pdf",
+      "date": "2025-11-03",
+      "date_source": "date-conclusions-defenderesse"
+    }
+  },
+  "chronologie": [
+    "piece-01",
+    "piece-adverse-11",
+    "piece-02",
+    "piece-adverse-02",
+    "piece-03",
+    "piece-adverse-03",
+    "piece-05",
+    "piece-04",
+    "piece-adverse-01",
+    "piece-adverse-10",
+    "piece-06",
+    "piece-adverse-08",
+    "piece-adverse-05",
+    "piece-07",
+    "piece-adverse-04",
+    "piece-08",
+    "piece-adverse-06",
+    "piece-adverse-07",
+    "piece-09",
+    "piece-13",
+    "piece-10",
+    "piece-11",
+    "piece-12",
+    "conclusions-demandeur",
+    "conclusions-defenderesse"
+  ],
+  "rapprochements": [
+    {
+      "id": "entretien",
+      "titre": "Date de l’entretien préalable",
+      "cotes": [
+        {
+          "titre": "17 février 2025",
+          "passages": [
+            "convocation",
+            "entretien"
+          ]
+        },
+        {
+          "titre": "14 février 2025",
+          "passages": [
+            "lettre-entretien"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embauche",
+      "titre": "Date d’entrée dans l’entreprise",
+      "cotes": [
+        {
+          "titre": "2 mai 2018",
+          "passages": [
+            "avenant"
+          ]
+        },
+        {
+          "titre": "2 mai 2019",
+          "passages": [
+            "certificat",
+            "france-travail"
+          ]
+        }
+      ]
+    }
+  ],
+  "bordereaux": {
+    "Salarié": [
+      {
+        "numero": 1,
+        "citation": "bordereau-piece-01",
+        "source": "piece-01",
+        "statut": "présente"
+      },
+      {
+        "numero": 2,
+        "citation": "bordereau-piece-02",
+        "source": "piece-02",
+        "statut": "présente"
+      },
+      {
+        "numero": 3,
+        "citation": "bordereau-piece-03",
+        "source": "piece-03",
+        "statut": "présente"
+      },
+      {
+        "numero": 4,
+        "citation": "bordereau-piece-04",
+        "source": "piece-04",
+        "statut": "présente"
+      },
+      {
+        "numero": 5,
+        "citation": "bordereau-piece-05",
+        "source": "piece-05",
+        "statut": "présente"
+      },
+      {
+        "numero": 6,
+        "citation": "bordereau-piece-06",
+        "source": "piece-06",
+        "statut": "présente"
+      },
+      {
+        "numero": 7,
+        "citation": "bordereau-piece-07",
+        "source": "piece-07",
+        "statut": "présente"
+      },
+      {
+        "numero": 8,
+        "citation": "bordereau-piece-08",
+        "source": "piece-08",
+        "statut": "présente"
+      },
+      {
+        "numero": 9,
+        "citation": "bordereau-piece-09",
+        "source": "piece-09",
+        "statut": "présente"
+      },
+      {
+        "numero": 10,
+        "citation": "bordereau-piece-10",
+        "source": "piece-10",
+        "statut": "présente"
+      },
+      {
+        "numero": 11,
+        "citation": "bordereau-piece-11",
+        "source": "piece-11",
+        "statut": "présente"
+      },
+      {
+        "numero": 12,
+        "citation": "bordereau-piece-12",
+        "source": "piece-12",
+        "statut": "présente"
+      },
+      {
+        "numero": 13,
+        "citation": "bordereau-piece-13",
+        "source": "piece-13",
+        "statut": "présente"
+      }
+    ],
+    "Société": [
+      {
+        "numero": 1,
+        "citation": "bordereau-piece-adverse-01",
+        "source": "piece-adverse-01",
+        "statut": "présente"
+      },
+      {
+        "numero": 2,
+        "citation": "bordereau-piece-adverse-02",
+        "source": "piece-adverse-02",
+        "statut": "présente"
+      },
+      {
+        "numero": 3,
+        "citation": "bordereau-piece-adverse-03",
+        "source": "piece-adverse-03",
+        "statut": "présente"
+      },
+      {
+        "numero": 4,
+        "citation": "bordereau-piece-adverse-04",
+        "source": "piece-adverse-04",
+        "statut": "présente"
+      },
+      {
+        "numero": 5,
+        "citation": "bordereau-piece-adverse-05",
+        "source": "piece-adverse-05",
+        "statut": "présente"
+      },
+      {
+        "numero": 6,
+        "citation": "bordereau-piece-adverse-06",
+        "source": "piece-adverse-06",
+        "statut": "présente"
+      },
+      {
+        "numero": 7,
+        "citation": "bordereau-piece-adverse-07",
+        "source": "piece-adverse-07",
+        "statut": "présente"
+      },
+      {
+        "numero": 8,
+        "citation": "bordereau-piece-adverse-08",
+        "source": "piece-adverse-08",
+        "statut": "présente"
+      },
+      {
+        "numero": 9,
+        "citation": "bordereau-piece-adverse-09",
+        "source": null,
+        "statut": "annoncée, non retrouvée"
+      },
+      {
+        "numero": 10,
+        "citation": "bordereau-piece-adverse-10",
+        "source": "piece-adverse-10",
+        "statut": "présente"
+      },
+      {
+        "numero": 11,
+        "citation": "bordereau-piece-adverse-11",
+        "source": "piece-adverse-11",
+        "statut": "présente"
+      }
+    ]
+  },
+  "sources_concordantes": {
+    "contrat": [
+      "avenant",
+      "anciennete-paie"
+    ]
+  },
+  "mentions_de_forme": [
+    "signature",
+    "entete",
+    "pied"
+  ]
+}</script>
+<script src="maquette.js"></script>
+</body>
+</html>

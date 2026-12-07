@@ -3,10 +3,7 @@
   var S = window.BEAUME_SYNTHESE, X = window.BEAUME_DEMO || {}, A = window.BEAUME_APP || {
     reponses: {}
   }, AIDE = window.BEAUME_AIDE;
-  var FIN = "avis.html", GITHUB = "https://github.com/mathieuballotma-sketch/Beaume-";
-  var nb = function(n) {
-    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  };
+  var FIN = "avis.html";
   var pl = function(n, un, des) {
     return n + " " + (n > 1 ? des : un);
   };
@@ -34,9 +31,98 @@
     };
   }
   var enTeteOuSignature = S.enTete;
-  var DEFAUT = function(genre) {
-    return (genre === "pied de page" ? "pied de page" : "en-tête ou signature") + " recopié comme un fait · défaut connu, correction prévue";
+  const motifs = [ "Mention d’attestation relative à l’identité du témoin ou à la formule légale.", "Formule répétée au moins trois fois dans le dossier, à quelques chiffres près.", "Passage des écritures non sélectionné pour la lecture. Aucun autre motif n’est indiqué.", "Passage repéré, puis écarté faute de place dans la lecture.", "Passage examiné, puis écarté faute de place dans la sélection finale." ];
+  function importance(texte, motif) {
+    const t = sansAccent(texte);
+    const partie = /\b(?:ferrandou|brevalis|salarie|employeur|demandeur|defenderesse|societe)\b/.test(t);
+    const montant = /\d[\d ,.]*\s*(?:€|euros?\b)/.test(t);
+    const enjeu = /\b(?:licenciements?|fautes?|salaires?|heures?|entretiens?)\b/.test(t);
+    const date = /\b\d{1,2}(?:er)? (?:janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)(?: \d{4})?\b|\b\d{1,2}[/.]\d{1,2}[/.]\d{2,4}\b/.test(t);
+    const acte = /\b(?:engag\w*|embauch\w*|convoqu\w*|notifi\w*|entretien|incident|mise a pied|licenciement|survenu\w*|reun\w*|sign[ée]\w*)\b/.test(t);
+    if (!partie || motif < 2 || enTeteOuSignature(texte) || !(montant || enjeu || date && acte)) return 0;
+    const demande = /\b(?:condamn\w*|demand\w*|sollicit\w*|rappel|indemnit\w*)\b/.test(t);
+    return 5 * Number(montant) + 4 * Number(date && acte) + 3 * Number(enjeu) + 2 * Number(demande) + Number(/\b(?:ferrandou|brevalis)\b/.test(t));
+  }
+  const ecartes = window.ECARTES_D1.map((e, i) => ({
+    i: "ecart-" + i,
+    ecart: e,
+    t: e[3],
+    s: [],
+    d: [],
+    e: "source",
+    importance: importance(e[3], e[4])
+  }));
+  function selectionEcarts(ps) {
+    return ps.filter(p => p.importance).sort((a, b) => b.importance - a.importance).slice(0, 20);
+  }
+  const prioritaires = new Set(selectionEcarts(ecartes));
+  ecartes.forEach(p => p.prioritaire = prioritaires.has(p));
+  window.ecartesDossier = () => ecartes;
+  window.motifEcart = p => "Motif · " + motifs[p.ecart[4]];
+  function listeEcarts(ps, titre, classe = false) {
+    const d = el("details", "dn-detail ecarts");
+    d.append(el("summary", "", titre + " · " + pl(ps.length, "passage", "passages")));
+    d.addEventListener("toggle", () => {
+      if (!d.open || d.children.length > 1) return;
+      if (classe) {
+        ps.forEach(p => d.append(ligne(p, true)));
+        return;
+      }
+      motifs.forEach((motif, k) => {
+        const groupe = ps.filter(p => p.ecart[4] === k);
+        if (!groupe.length) return;
+        const bloc = el("details", "dn-detail motif");
+        bloc.append(el("summary", "", motif + " (" + groupe.length + ")"));
+        groupe.forEach(p => bloc.append(ligne(p, true)));
+        d.append(bloc);
+      });
+    });
+    return d;
+  }
+  window.ecartsPiece = f => accesEcarts(null, f);
+  function accesEcarts(sujet, fichier) {
+    const bloc = el("div", "dn-ecarts");
+    const pieces = sujet && new Set(sujet.passages.flatMap(p => p.s.map(k => D.sources[k].f)));
+    const ps = fichier ? ecartes.filter(p => p.ecart[0] === fichier) : pieces ? ecartes.filter(p => pieces.has(p.ecart[0])) : ecartes;
+    if (pieces) bloc.append(el("small", "", "Dans les pièces citées sous ce titre"));
+    const selection = selectionEcarts(ps), ids = new Set(selection);
+    bloc.append(listeEcarts(selection, "Écartés à regarder", true), listeEcarts(ps.filter(p => !ids.has(p)), "Voir les autres écartés"));
+    if (pieces) bloc.append(bouton("Tous les écartés du dossier", () => aller("manques"), "lien"));
+    return bloc;
+  }
+  const defauts = {
+    lettre: "La lettre du 14 mars 2025 est classée au 5 février, date de la convocation.",
+    naissance: "La date de naissance du 14 juin 1986 relie à tort des horaires d’audience et de travail.",
+    bordereau: "Beaume a confondu la lettre de licenciement produite par le salarié (pièce n° 9) avec le procès-verbal annoncé par la société (pièce adverse n° 9), absent du dossier."
   };
+  window.alerteDemo = function(cle) {
+    const n = el("div", "dn-limite colonnes", defauts[cle] + " ");
+    n.dataset.defaut = cle;
+    n.prepend(el("strong", "", "défaut connu, corrigé dans la prochaine version"), " · ");
+    const a = el("a", "", "Voir dans la maquette");
+    const cibles = {
+      lettre: "date-piece-09",
+      naissance: "chronologie",
+      bordereau: "piece-adverse-09"
+    };
+    a.href = "maquette.html#" + cibles[cle];
+    a.onclick = e => e.stopPropagation();
+    n.append(a);
+    return n;
+  };
+  window.signalNaissance = z => {
+    const n = alerteDemo("naissance");
+    n.append(" ", bouton("Voir le rapprochement enregistré", () => {
+      aller("versions");
+      document.getElementById("naissance")?.scrollIntoView({
+        block: "center"
+      });
+    }, "lien"));
+    z.append(n);
+  };
+  function lettre(p) {
+    return p.i === 75 && p.d[0] === "2025-02-05";
+  }
   function enListe(n) {
     if (!n || n.childNodes.length !== 1 || n.firstChild.nodeType !== 3) return;
     var t = n.firstChild.nodeValue, morceaux = t.split(/(?=•)/);
@@ -59,10 +145,9 @@
       r.classList.add("dn-cite");
     }
     enListe(n.querySelector(".txt"));
-    var genre = S.enTete(p.t);
-    if (genre) {
-      n.classList.add("tab", "dn-defaut");
-      n.append(el("span", "colonnes dn-defaut-dit", DEFAUT(genre)));
+    if (lettre(p) && (vue === "fil" || vue === "resume" || vue === "essentiel" && !hors)) {
+      n.classList.add("tab");
+      n.append(alerteDemo("lettre"));
     }
     return n;
   };
@@ -96,6 +181,7 @@
     h.append(el("span", "dn-nombre", pl(n, "passage", "passages")));
     z.append(h);
     if (s.regle) z.append(el("p", "note dn-regle", s.regle));
+    const ecarts = accesEcarts(s);
     if (!n) {
       z.append(el("p", "note", "Aucun passage de la lecture n'entre dans cette partie."));
       return;
@@ -113,6 +199,7 @@
         block: "start"
       });
     }, "dn-plus"));
+    z.append(ecarts);
   }
   function rang(R, nombre, titre, texte, vers) {
     var t = el(vers ? "button" : "div", "rang" + (nombre === 0 ? " calme" : ""));
@@ -130,7 +217,7 @@
     avis(z);
     var P = S.plan(D, piecesRangees()), I = P.intro, intro = el("section", "dn-intro");
     intro.id = "dn-intro";
-    intro.append(el("p", "dn-sur", "Introduction · assemblée à partir du dossier, sans phrase libre"));
+    intro.append(el("p", "dn-sur", "Classement structuré du dossier"));
     var lignes = el("dl", "dn-fiche"), ajoute = function(terme, texte) {
       if (!texte) return;
       var d = el("div");
@@ -139,10 +226,8 @@
     };
     ajoute("Parties", I.demandeur && I.defense ? I.demandeur + " (demandeur) c/ " + I.defense + " (défenderesse)" : I.dossier);
     if (I.juridiction) ajoute("Juridiction", I.juridiction.t + " " + S.citation(I.juridiction.f, I.juridiction.p));
-    var c = compte(), manque = c.annoncees - c.pieces;
-    ajoute("Dossier", c.fichiers + " fichiers : " + c.ecritures + " jeux de conclusions et " + c.pieces + " pièces, " + pl(I.pages, "page", "pages") + "." + (c.annoncees ? " Les bordereaux en annoncent " + c.annoncees + (manque === 1 ? " : une manque." : manque > 1 ? " : " + manque + " manquent." : ".") : ""));
-    ajoute("Lecture", pl(I.passages, "passage retenu, recopié", "passages retenus, recopiés") + " mot pour mot");
-    if (I.termes.length) ajoute("Demandes", I.termes.join(" ; ") + " (termes relevés dans les écritures)");
+    var c = compte();
+    ajoute("Dossier", c.ecritures + " jeux de conclusions et " + c.pieces + " pièces · " + I.pages + " pages");
     intro.append(lignes);
     var sommaire = el("nav", "dn-plan");
     sommaire.setAttribute("aria-label", "Plan de la lecture");
@@ -157,7 +242,7 @@
     };
     P.parties.forEach(function(g) {
       var li = el("p", "dn-ligne");
-      li.append(bouton(g.titre, vers("dn-" + g.cle), "dn-titre"));
+      li.append(el("span", "dn-plan-texte", g.titre), bouton(g.titre, vers("dn-" + g.cle), "dn-titre"));
       g.sous.filter(function(s) {
         return s.cle !== "NC" || s.passages.length;
       }).forEach(function(s) {
@@ -166,7 +251,7 @@
       sommaire.append(li);
     });
     var fin = el("p", "dn-ligne");
-    fin.append(bouton("À contrôler", vers("dn-controle"), "dn-titre"), el("span", "dn-entree dn-dit", "pas de conclusion : ce qui reste à vérifier"));
+    fin.append(bouton("À contrôler", vers("dn-controle"), "dn-titre"), el("span", "dn-entree dn-dit", "Bordereaux et passages écartés"));
     sommaire.append(fin);
     intro.append(sommaire);
     z.append(intro);
@@ -180,12 +265,11 @@
     });
     var h = el("h2", "annee", "À contrôler");
     h.id = "dn-controle";
-    z.append(h, el("p", "note", "La lecture ne conclut pas. Elle se termine par ce qui reste à vérifier."));
-    var R = el("div", "rangs"), b = X.bilan, t = X.bordereaux_total;
-    rang(R, (D.versions || []).length, "Discordances entre pièces", "Deux écrits qui parlent du même jour et ne disent pas la même chose.", "versions");
-    if (t) rang(R, t.absentes, "pièce annoncée et absente, selon Beaume", pl(t.annoncees, "pièce annoncée", "pièces annoncées") + " aux bordereaux. Ce rapprochement n'est pas encore fiable : voir la limite.", "manques");
-    if (b) rang(R, b.phrases - b.gardees, "phrases lues et écartées de la lecture", "Sur " + nb(b.phrases) + " phrases lues. Chaque écart a son motif.", "manques");
-    z.append(R);
+    z.append(h);
+    var R = el("div", "rangs");
+    rang(R, (D.versions || []).length, "Rapprochements à examiner", "Comparer deux passages dans leur contexte.", "versions");
+    rang(R, compte().annoncees, "Pièces annoncées aux bordereaux", "Consulter les deux listes et la pièce adverse n° 9.", "manques");
+    z.append(R, accesEcarts());
   };
   function constatBordereaux() {
     var noms = piecesRangees().map(function(p) {
@@ -210,41 +294,19 @@
   var manques0 = manques;
   manques = function(z) {
     manques0(z);
-    var b = X.bilan, apres = z.children[1] || null, bloc;
-    if (b) {
-      bloc = el("section", "dn-bloc");
-      bloc.id = "dn-bilan";
-      bloc.append(el("h3", "", "Bilan de lecture"));
-      var coeur = el("div", "");
-      coeur.id = "dn-bilan-coeur";
-      var eq = el("p", "dn-egalite");
-      eq.append(el("b", "", nb(b.phrases)), " phrases lues  =  ", el("b", "", nb(b.gardees)), " gardées  +  ", el("b", "", nb(b.phrases - b.gardees)), " écartées");
-      coeur.append(eq);
-      coeur.append(el("p", "note", function(c) {
-        return c.fichiers + " fichiers (" + c.ecritures + " jeux de conclusions et " + c.pieces + " pièces), " + c.pages + " pages. Motif de chaque écart :";
-      }(compte())));
-      var u = el("ul", "dn-motifs");
-      (b.motifs || []).forEach(function(x) {
-        var li = el("li");
-        li.append(el("b", "", nb(x[0])), " " + x[1]);
-        u.append(li);
-      });
-      coeur.append(u);
-      bloc.append(coeur);
-      bloc.append(el("p", "note", "Rien ne disparaît : les phrases écartées restent dans les pièces, et la recherche porte sur leur texte entier." + (b.fragments ? " En plus, " + pl(b.fragments, "fragment", "fragments") + " de quelques caractères (" + b.fragments_caracteres + " caractères en tout) n'ont pas été comptés comme des phrases." : "")));
-      z.insertBefore(bloc, apres ? apres.nextSibling : null);
-    }
+    const bloc = el("section", "dn-bloc"), coeur = el("div");
+    bloc.id = "dn-bilan";
+    coeur.id = "dn-bilan-coeur";
+    coeur.append(el("h3", "", "Écartés à regarder"), el("p", "", "Les 20 premiers passages concernent une partie et mentionnent un montant, un événement daté ou un terme décisif."), accesEcarts());
+    bloc.append(coeur);
+    z.append(bloc);
     var t = X.bordereaux_total;
     if (t && X.bordereaux) {
       var c = constatBordereaux(), bb = el("section", "dn-bloc");
       bb.id = "dn-bordereaux";
       bb.append(el("h3", "", "Pièces annoncées aux bordereaux"));
-      bb.append(el("p", "", "Beaume a lu " + pl(X.bordereaux.length, "bordereau", "bordereaux") + " : " + pl(t.annoncees, "pièce annoncée", "pièces annoncées") + ", pour " + compte().pieces + " pièces au dossier. Il en a compté " + t.presentes + " présentes et " + t.absentes + " absente."));
-      c.forEach(function(m) {
-        var x = el("p", "dn-limite");
-        x.append(el("b", "", "Limite connue. "), "La pièce " + (m.adverse ? "adverse " : "") + "n° " + m.article.numero + " (« " + m.article.designation + " ») est annoncée " + S.citation(m.bordereau.fichier, m.bordereau.page) + ", et aucun fichier du dossier ne la porte. Beaume ne l'a pas relevé : il rapproche encore les bordereaux par le seul numéro. Constat fait hors de Beaume, pour cette démonstration.");
-        bb.append(x);
-      });
+      bb.append(el("p", "", t.annoncees + " pièces annoncées pour " + compte().pieces + " pièces au dossier. Le relevé enregistré indique " + t.presentes + " pièces présentes et " + t.absentes + " absente."));
+      if (c.length) bb.append(alerteDemo("bordereau"));
       var d = el("details", "dn-detail");
       d.append(el("summary", "", "Les " + t.annoncees + " pièces annoncées, telles que Beaume les a lues"));
       X.bordereaux.forEach(function(bo) {
@@ -252,33 +314,23 @@
         d.append(el("h4", "", S.piece(bo.fichier).ref + ", p. " + bo.page));
         bo.articles.forEach(function(a) {
           ul.append(el("li", "", "Pièce " + (adverse ? "adverse " : "") + "n° " + a.numero + " — " + a.designation + " · " + a.statut + " selon Beaume"));
+          if (adverse && +a.numero === 9) ul.lastChild.append(alerteDemo("bordereau"));
         });
         d.append(ul);
       });
       bb.append(d);
-      z.insertBefore(bb, bloc ? bloc.nextSibling : apres ? apres.nextSibling : null);
+      z.append(bb);
     }
+    z.append(bouton("Rapprochements à examiner", () => aller("versions"), "dn-plus"), bouton("Contrôle des connexions", () => aller("reseau"), "dn-plus"));
   };
   function aidesDeLaPage() {
     if (!AIDE) return;
     var q = function(s) {
       return document.querySelector(s);
     };
-    AIDE.poser(q("#code"), "Les deux sont des recopies contrôlées mot pour mot. La différence tient à leur origine : « Document » pour un contrat, un avenant ou un bulletin de paie ; « Allégation » pour tout le reste, c'est-à-dire ce qu'une partie ou un témoin a écrit de son côté (écritures, lettres, courriels, attestations, documents internes). Aucun des deux ne dit si c'est vrai.", "dans");
-    AIDE.poser(q("#page .modes"), "Six façons de lire les mêmes passages. « Discordances entre pièces » met face à face deux écrits qui ne disent pas la même chose du même jour.", "dans");
-    AIDE.poser(q("#dn-intro .dn-sur"), "Ces lignes sont assemblées à partir du dossier : noms des parties, juridiction, nombres, termes des demandes. Beaume ne rédige aucune de ces lignes.", "dans");
-    AIDE.poser(q("#dn-NC"), "Le plan range les faits par leur date. Sans date lue, Beaume ne choisit pas : le passage reste ici, visible.", "dans");
-    AIDE.poser(q("#dn-bilan h3"), "Ces nombres viennent du relevé de l'analyse faite sur le Mac. La page n'explique pas comment les passages sont choisis : elle dit combien, et pourquoi ils ont été écartés.", "dans");
+    AIDE.poser(q("#code"), "Document ou allégation indique la nature de la source. Votre décision reste distincte.", "dans");
     AIDE.poser(q("#dn-bordereaux h3"), "Le bordereau est la liste des pièces qu'une partie annonce. Beaume le lit dans les écritures et cherche chaque pièce dans le dossier.", "dans");
     AIDE.poser(q("#exporter"), "Sur un Mac, Beaume met la lecture en page, avec le renvoi aux pièces, en PDF ou en Word. Ici, l'export montre le document de ce dossier fictif.", "apres");
-  }
-  function aidesDuTiroir() {
-    if (!AIDE) return;
-    var T = document.getElementById("tiroir");
-    if (!T) return;
-    AIDE.poser(T.querySelector(".t-tete .etat"), "Le texte figure mot pour mot dans la pièce. Cela ne dit pas si c'est vrai.", "apres");
-    AIDE.poser(T.querySelector("details summary"), "Ce que Beaume a contrôlé lui-même, et ce qu'il vous laisse vérifier.", "dans");
-    AIDE.poser(T.querySelector(".t-touches"), "Valider, corriger, retirer ou dire que c'est faux : dans l'application, chaque geste est gardé et peut s'annuler. Ici, vos gestes restent dans ce navigateur : rien n'est envoyé.", "dans");
   }
   function memeNumerotation() {
     var c = D && D.carte && D.carte.pieces;
@@ -305,7 +357,7 @@
       var v = n.nodeValue;
       if (v.indexOf("Pièce ") < 0 && v.indexOf("Conclusions ") < 0 && v.indexOf(" pièces") < 0) continue;
       var p = n.parentNode;
-      if (p && p.closest && p.closest(".txt, .mot, blockquote, .t-phrase, .dz-ph, .dz-passage, mark, .prose, .t-avant")) continue;
+      if (p && p.closest && p.closest(".txt, .mot, blockquote, .t-phrase, .dz-ph, .dz-passage, mark, .prose, .t-avant, .dn-annotation, textarea")) continue;
       a.push(n);
     }
     var nf = D.pieces.length;
@@ -319,10 +371,18 @@
       if (t !== x.nodeValue) x.nodeValue = t;
     });
   }
-  var rendre0 = rendre;
+  var rendre0 = rendre, vueMemo = null;
   rendre = function() {
     memeNumerotation();
+    const ouverts = [ ...document.querySelectorAll("#page .ecarts") ].map(d => [ d.open, [ ...d.querySelectorAll(".motif") ].map(m => m.open) ]);
     var r = rendre0.apply(this, arguments);
+    if (vueMemo === vue) document.querySelectorAll("#page .ecarts").forEach((d, i) => {
+      if (!ouverts[i]?.[0]) return;
+      d.open = true;
+      d.dispatchEvent(new Event("toggle"));
+      d.querySelectorAll(".motif").forEach((m, j) => m.open = !!ouverts[i][1][j]);
+    });
+    vueMemo = vue;
     var creation = document.getElementById("nomdossier");
     if (creation && creation.parentNode) creation.parentNode.style.display = "none";
     document.querySelectorAll("#page blockquote").forEach(enListe);
@@ -336,13 +396,8 @@
     if (T) {
       T.querySelectorAll(".t-phrase, blockquote").forEach(enListe);
       memesNoms(T);
-      var genre = p && p.t ? S.enTete(p.t) : null, ph = T.querySelector(".t-phrase");
-      if (genre && ph && !T.querySelector(".dn-defaut-tiroir")) {
-        var d = el("p", "t-aide dn-defaut-tiroir", "Ce passage est un " + DEFAUT(genre).replace(" · ", " : ") + ".");
-        ph.parentNode.insertBefore(d, ph.nextSibling);
-      }
+      if (lettre(p)) T.querySelector(".t-phrase")?.after(alerteDemo("lettre"));
     }
-    aidesDuTiroir();
     return r;
   };
   ouvrirDossier = function(id) {
@@ -436,22 +491,11 @@
       }
     };
   }
-  var b = X.bilan || {
-    phrases: 0,
-    gardees: 0,
-    fichiers: 0,
-    pages: 0
-  }, bt = X.bordereaux_total || {
-    annoncees: 0
-  };
   var ETAPES = [ {
     q: "Qu'est-ce que c'est ?",
     reste: "environ 5 min",
-    texte: function() {
-      var c = compte();
-      return "Une première lecture du dossier, faite sur l'ordinateur de l'avocat. Beaume a lu les " + c.fichiers + " fichiers (" + c.ecritures + " jeux de conclusions et " + c.pieces + " pièces, " + c.pages + " pages) et recopié " + b.gardees + " passages, sans les réécrire.";
-    },
-    plus: "La lecture suit la forme de la note de synthèse : plan apparent, faits puis litige, chaque information référencée par pièce et page.",
+    texte: "Beaume sélectionne et classe les passages du dossier, sans reformuler leur contenu. Chaque extrait renvoie à la pièce et à la page.",
+    plus: "Le classement structuré du dossier présente les faits et la procédure, puis les prétentions et les moyens des parties.",
     evite: function() {
       return "Ouvrir les " + compte().fichiers + " fichiers un à un pour savoir ce que contient le dossier.";
     },
@@ -470,7 +514,7 @@
     attend: true,
     texte: "Chaque passage est recopié mot pour mot, avec sa pièce et sa page. Vous pouvez le contrôler vous-même.",
     demande: "À vous : cliquez sur « Voir dans la pièce → ».",
-    apres: "La pièce est ouverte à la bonne page, le passage surligné. Vous comparez, puis vous validez ou vous corrigez.",
+    apres: "La pièce est ouverte à la bonne page, le passage surligné. Vous pouvez contrôler la recopie et ajouter une note.",
     evite: function() {
       return "Retrouver la page d'origine : un clic, au lieu de feuilleter les " + compte().pages + " pages.";
     },
@@ -484,9 +528,8 @@
   }, {
     q: "Qu'est-ce qui a été laissé de côté ?",
     reste: "environ 3 min",
-    texte: "Sur " + nb(b.phrases) + " phrases lues, " + nb(b.gardees) + " sont gardées dans la lecture et " + nb(b.phrases - b.gardees) + " sont écartées. Chaque écart a son motif.",
-    plus: "Rien ne disparaît sans explication : les phrases écartées restent dans les pièces, et la recherche les retrouve.",
-    evite: "Savoir ce qui a été écarté, et pourquoi, sans tout relire.",
+    texte: "Commencez par les « Écartés à regarder ». Ils concernent une partie et mentionnent un montant, un événement daté ou un terme décisif.",
+    plus: "Dans chaque sujet, ouvrez les autres écartés par motif. La référence mène à la page de la pièce.",
     avant: function(cb) {
       fermerLeTiroir();
       aller("manques");
@@ -498,15 +541,8 @@
   }, {
     q: "Que manque-t-il au dossier ?",
     reste: "environ 2 min",
-    texte: function() {
-      return "Beaume lit les bordereaux et cherche chaque pièce annoncée : " + bt.annoncees + " annoncées, pour " + compte().pieces + " pièces au dossier. Il doit signaler celle qui manque.";
-    },
-    plus: function() {
-      var c = constatBordereaux();
-      return c.length ? "Il ne l'a pas fait : la pièce " + (c[0].adverse ? "adverse " : "") + "n° " + c[0].article.numero + " est annoncée et absente. Cette vérification n'est pas encore fiable, et la page le dit." : "Dans ce dossier, toutes les pièces annoncées sont présentes.";
-    },
-    eviteTitre: "Ce que cela devra vous éviter",
-    evite: "Comparer le bordereau ligne à ligne. Aujourd'hui, ce contrôle vous reste.",
+    texte: "Les deux bordereaux annoncent 24 pièces. Le dossier en contient 23.",
+    plus: "Comparez les deux pièces n° 9. Seule la lettre de licenciement figure au dossier. Le procès-verbal annoncé par la société manque.",
     avant: function(cb) {
       fermerLeTiroir();
       if (vue !== "manques") aller("manques");
@@ -518,12 +554,8 @@
   }, {
     q: "Où vont mes documents ?",
     reste: "environ 1 min",
-    texte: "Nulle part. Tout reste sur l'ordinateur, sans connexion réseau. Pour l'instant, Beaume fonctionne uniquement sur Mac.",
-    plus: function() {
-      var s = D.analyse && D.analyse.sorties_hors_du_mac;
-      return "Cet écran est celui de l'application, enregistré sur le Mac : pendant la lecture d'un dossier, macOS refuse toute sortie." + (s === 0 ? " Sorties relevées pendant cette analyse : 0." : "");
-    },
-    evite: "Confier les pièces de votre client à un service en ligne.",
+    texte: "Écran enregistré sur le Mac pendant une vraie lecture ; la page que vous consultez est un site web.",
+    plus: "Le contrôle vérifie si macOS refuse les tentatives de connexion. Sur Mac, activez un pare-feu comme LuLu, lancez une lecture et surveillez les demandes de Beaume.",
     avant: function(cb) {
       fermerLeTiroir();
       if (vue !== "reseau") {
@@ -536,23 +568,21 @@
       return [ ensemble(document.querySelectorAll("#page .preuve")), document.querySelector("#page .preuve") ];
     }
   }, {
-    q: "Qu'est-ce que Beaume ne fait pas ?",
-    reste: "moins d'1 min",
-    texte: "Il ne rédige rien, ne donne pas d'avis juridique et ne décide rien. Il prépare le dossier.",
-    plus: "Valider, corriger, retirer, dire que c'est faux : l'avocat vérifie et décide.",
-    eviteTitre: "Ce que cela ne vous évite pas",
-    evite: "Vérifier, qualifier, décider. Cela reste votre travail.",
+    q: "Que vérifiez-vous ?",
+    reste: "moins d’1 min",
+    texte: "Beaume ne tranche pas le dossier : l’avocat vérifie les extraits et conduit l’analyse.",
+    plus: "« Validation de la recopie » confirme la citation. « Je retiens ce passage » marque votre choix. Une note laisse l’original intact.",
     avant: function(cb) {
       montrerPassage(cb);
     },
     cible: function() {
-      return document.querySelector("#tiroir .t-actions");
+      return ensemble(document.querySelectorAll("#tiroir .t-actions button"));
     }
   } ];
   var ESSAI = [ {
     q: "Beaume lit le dossier",
     texte: "C'est l'écran que vous aurez sur votre ordinateur, avec les mêmes étapes. Ici, la lecture faite sur un Mac le 5 décembre 2026 est rejouée à sa vitesse réelle.",
-    plus: "Votre navigateur ne calcule rien et n'envoie rien.",
+    plus: "La page web rejoue la lecture du dossier fictif.",
     avant: function(cb) {
       cb();
     },
@@ -562,7 +592,7 @@
   }, {
     q: "La lecture est ouverte",
     fin: true,
-    texte: "Sur votre ordinateur, vous en seriez au même point. Ouvrez un passage, voyez-le dans la pièce, puis validez ou corrigez.",
+    texte: "Sur votre ordinateur, vous en seriez au même point. Ouvrez un passage, voyez-le dans la pièce, puis contrôlez la recopie ou ajoutez une note.",
     plus: "Deux différences avec votre ordinateur : ici, le dossier était déjà déposé, et la lecture était déjà faite.",
     avant: function(cb) {
       cb();
@@ -636,7 +666,9 @@
   function tete(avance, quitterDit, quitterFait) {
     var t = el("div", "dn-g-tete"), a = el("span", "dn-g-avance", ""), k = avance.indexOf(" — ");
     if (k < 0) a.textContent = avance; else a.append(avance.slice(0, k), el("span", "dn-g-tiret", " — "), el("span", "dn-g-reste", avance.slice(k + 3)));
-    t.append(a, bouton(quitterDit, quitterFait, "dn-g-quitter"));
+    const avis = el("a", "avis-direct", "Donner mon avis");
+    avis.href = FIN + "?avis=1";
+    t.append(a, avis, bouton(quitterDit, quitterFait, "dn-g-quitter"));
     return t;
   }
   function contenu(k, fait) {
@@ -657,9 +689,10 @@
       v.append(el("b", "", e.eviteTitre || "Ce que cela vous évite"), el("span", "", val(e.evite)));
       corps.append(v);
     }
+    if (essai && k === 0) corps.append(zoneTextes());
     var pied = el("div", "dn-g-pied");
     if (essai) {
-      if (e.fin) pied.append(bouton("Voir les missions", function() {
+      if (e.fin) pied.append(bouton("Trois choses à vérifier vous-même", function() {
         aVous(true);
       }, "dn-g-lien dn-g-passer"), bouton("Continuer librement", function() {
         sortir(barre);
@@ -918,8 +951,95 @@
     }
     return r;
   };
+  var T_MIN = 5400, T_FONDU = 250, lect = null;
+  var TEXTES_F = [ [ "connaître la machine", "Avant de lire, Beaume s'assure que l'ordinateur ne peut rien envoyer en ligne pendant la lecture." ], [ "lire le dossier", "Il lit chaque pièce, page par page. Chaque phrase reçoit une adresse : la pièce, la page, sa place dans la page." ], [ "désigner les phrases utiles", "Il retient les passages utiles au dossier. Pour chaque passage écarté, il note le motif de l'écart." ] ];
+  var ETQ_F = "Comment il fonctionne", ETQ_H = "L'histoire de Beaume";
+  var SUITE = [ [ "rédiger le résumé", ETQ_F, "Les passages retenus sont recopiés mot pour mot. C'est ce qui vous permettra de les retrouver d'un clic dans la pièce." ], [ null, ETQ_H, "Beaume est né d'une idée simple : une intelligence artificielle qui reste sur l'ordinateur de celui qui l'utilise, et qui lui appartient." ], [ null, ETQ_H, "Beaume est encore un prototype. Vos remarques décideront de la suite." ], [ null, ETQ_H, "Le choix décisif : Beaume ne rédige pas. Il désigne les passages, qui sont recopiés mot pour mot. Rien ne peut être inventé." ], [ null, ETQ_F, "Ensuite, il contrôlera que chaque phrase recopiée figure, à l'identique, dans sa pièce." ], [ null, ETQ_H, "Pour être mesuré honnêtement, Beaume est testé sur des dossiers fictifs dont les faits à retrouver sont établis à part, avant chaque essai." ], [ null, ETQ_F, "Ensuite, il reliera les dates, les personnes et les pièces pour la chronologie et la carte du dossier." ], [ null, ETQ_F, "Enfin, il retrouvera les textes de loi cités, dans leur version applicable, avec le lien vers Légifrance." ] ];
+  function zoneTextes() {
+    var z = el("div", "dn-lecture"), c = el("div", "dn-lecture-c");
+    z.id = "dn-lecture";
+    z.setAttribute("aria-live", "polite");
+    if (lect && lect.courant) c.append(el("span", "dn-lecture-e", lect.courant.etiquette), el("p", "", lect.courant.texte));
+    z.append(c);
+    return z;
+  }
+  function etapeEnCours() {
+    var p = travail && travail.prevues || [], f = {};
+    (travail && travail.etapes || []).forEach(function(e) {
+      f[e.nom] = e.etat;
+    });
+    for (var i = 0; i < p.length; i++) if (f[p[i]] !== "terminée") return i;
+    return p.length - 1;
+  }
+  function afficherTexte(x) {
+    var z = document.getElementById("dn-lecture"), c = z && z.firstChild;
+    lect.courant = x;
+    lect.depuis = performance.now();
+    if (!c) return;
+    var poser = function() {
+      c.replaceChildren(el("span", "dn-lecture-e", x.etiquette), el("p", "", x.texte));
+      c.style.opacity = "";
+    };
+    if (REDUIT || !c.firstChild) return poser();
+    c.style.opacity = "0";
+    lect.fondu = setTimeout(poser, T_FONDU);
+  }
+  function tourTextes() {
+    if (!lect || !document.getElementById("dn-lecture") || guide.enCours) return;
+    var now = performance.now();
+    if (lect.courant && now - lect.depuis < T_MIN) return;
+    var total = D.analyse && D.analyse.total_s || 57.4, restant = total - (travail && travail.secondes || 0);
+    var dernier = lect.s === SUITE.length - 1;
+    if (lect.courant && restant < (dernier ? 2.5 : T_MIN / 1e3)) return;
+    var p = travail && travail.prevues || [], i = etapeEnCours();
+    for (var j = 0; j < TEXTES_F.length; j++) {
+      var n = p.indexOf(TEXTES_F[j][0]);
+      if (!lect.vus[TEXTES_F[j][0]] && n >= 0 && n <= i + (TEXTES_F[j][0] === "lire le dossier" ? 1 : 0)) {
+        lect.vus[TEXTES_F[j][0]] = true;
+        return afficherTexte({
+          etiquette: ETQ_F,
+          texte: TEXTES_F[j][1]
+        });
+      }
+    }
+    var attend = TEXTES_F.some(function(x) {
+      return !lect.vus[x[0]];
+    });
+    if (attend) return;
+    var x = SUITE[lect.s];
+    if (!x) return;
+    if (x[0] && (p.indexOf(x[0]) < 0 || p.indexOf(x[0]) > i)) return;
+    lect.s++;
+    afficherTexte({
+      etiquette: x[1],
+      texte: x[2]
+    });
+  }
+  function arreterTextes() {
+    if (!lect) return;
+    clearInterval(lect.minuterie);
+    clearTimeout(lect.fondu);
+    lect = null;
+  }
+  function suivreTextes() {
+    if (LISTE === ESSAI && guide.pas === 0 && !guide.libre) {
+      if (!lect) {
+        lect = {
+          courant: null,
+          depuis: 0,
+          vus: {},
+          s: 0,
+          minuterie: null,
+          fondu: null
+        };
+        lect.minuterie = setInterval(tourTextes, 100);
+        tourTextes();
+      }
+    } else arreterTextes();
+  }
   function veiller() {
-    if (!G || guide.enCours || guide.libre || guide.pas === null) return;
+    if (!G || guide.enCours || guide.libre || guide.pas === null) return suivreTextes();
+    suivreTextes();
     if (LISTE === ESSAI) {
       var enCours = vue === "analyse", lu = FAMILLE[vue] === "lecture";
       if (guide.pas === 0 && lu) return etape(1);
@@ -939,8 +1059,10 @@
     eclairer();
   }
   function fermerGuide() {
+    arreterTextes();
     clearInterval(guide.minuterie);
     guide.pas = null;
+    document.body.classList.remove("simple");
     guide.libre = null;
     guide.zone = null;
     guide.cleZone = null;
@@ -1060,7 +1182,9 @@
       u.append(el("li", "", guide.vus[3] ? "Vous avez vu ce qui manque au dossier." : "Vous n'avez pas vu ce qui manque au dossier : l'étape 4 le montre."));
       var v = el("p", "dn-g-evite");
       v.append(el("b", "", "Ce que cela vous évite"), el("span", "", "Commencer votre travail à partir d'une pile de pièces : vous partez d'un plan déjà classé."));
-      corps.append(q, u, v);
+      const maquette = el("a", "avis-direct", "Voir la maquette de la prochaine version");
+      maquette.href = "maquette.html";
+      corps.append(q, u, v, maquette);
       var pied = el("div", "dn-g-pied");
       pied.append(bouton("Voir la suite", suite, "dn-g-lien dn-g-passer"), bouton("À vous d'essayer", function() {
         aVous(true);
@@ -1070,71 +1194,7 @@
       }), corps, pied);
     });
   }
-  var CLE_M = "beaume-demo-missions", faites = {};
-  try {
-    faites = JSON.parse(localStorage.getItem(CLE_M) || "{}") || {};
-  } catch (e) {
-    faites = {};
-  }
-  var ENTREE = /(engag|entr[ée]|employ)[^.]{0,90}(2 mai 201\d|02\/05\/201\d)|(2 mai 201\d|02\/05\/201\d)[^.]{0,60}(engag|entr[ée]|employ)|date d'entrée/i;
-  var MISSIONS = [ {
-    cle: "entree",
-    fait: "la date d'entrée, vérifiée dans la pièce.",
-    dit: "Retrouvez la date d'entrée de M. Ferrandou, et vérifiez-la dans la pièce.",
-    aide: "Cherchez « entré » ou « engagé » dans la lecture, ouvrez le passage, puis « Voir dans la pièce → »."
-  }, {
-    cle: "piece",
-    fait: "un passage contrôlé dans sa pièce.",
-    dit: "Ouvrez une pièce citée et contrôlez qu'un passage y figure mot pour mot.",
-    aide: "Dans un passage ouvert : « Voir dans la pièce → », ou « Ouvrir la pièce » pour le fichier entier."
-  }, {
-    cle: "paire",
-    fait: "une paire de pièces lue dans « À contrôler ».",
-    dit: "Ouvrez « À contrôler » et lisez une paire de pièces qui ne disent pas la même chose.",
-    aide: "Onglet « À contrôler », puis « Discordances entre pièces »."
-  } ];
-  var nbFaites = function() {
-    return MISSIONS.filter(function(m) {
-      return faites[m.cle];
-    }).length;
-  };
-  function accomplir(cle) {
-    if (faites[cle]) return;
-    faites[cle] = true;
-    try {
-      localStorage.setItem(CLE_M, JSON.stringify(faites));
-    } catch (e) {}
-    var m = MISSIONS.filter(function(x) {
-      return x.cle === cle;
-    })[0];
-    dire("Mission accomplie : " + m.fait);
-    barre();
-  }
-  var surPaires = 0, missionsEnMarche = false;
-  function surveillerLesMissions() {
-    if (missionsEnMarche) return;
-    missionsEnMarche = true;
-    var api = pont();
-    if (api && api.ouvrir_piece && !api.__dn) {
-      var ouvrir0 = api.ouvrir_piece;
-      api.ouvrir_piece = function() {
-        accomplir("piece");
-        return ouvrir0.apply(api, arguments);
-      };
-      api.__dn = true;
-    }
-    setInterval(function() {
-      if (!guide.avous || guide.pas !== null || guide.libre) return;
-      if (typeof feuillet === "object" && feuillet && feuillet.r && feuillet.r.ok) {
-        var p = D.phrases.filter(function(x) {
-          return x.i === feuillet.i;
-        })[0];
-        if (p && ENTREE.test(p.t)) accomplir("entree"); else accomplir("piece");
-      }
-      surPaires = vue === "versions" ? surPaires + 1 : 0;
-      if (surPaires >= 6) accomplir("paire");
-    }, 500);
-  }
+  const pistes = [ [ "Vérifiez la date d’entrée de M. Ferrandou.", "Cherchez « engagé » ou « entré » et consultez la pièce citée." ], [ "Comparez une citation avec l’original.", "Ouvrez un passage puis choisissez « Voir dans la pièce »." ], [ "Deux écrits portent-ils sur le même fait ?", "Dans « À contrôler », ouvrez « Rapprochements à examiner »." ] ];
   function oterBarre() {
     var x = document.getElementById("dn-missions");
     if (x) x.remove();
@@ -1147,17 +1207,12 @@
     B.id = "dn-missions";
     B.setAttribute("role", "region");
     B.setAttribute("aria-label", "À vous, librement");
-    B.append(el("b", "", "À vous, librement"), el("span", "dn-m-compte", nbFaites() + " mission" + (nbFaites() > 1 ? "s" : "") + " sur " + MISSIONS.length), bouton("Voir les missions", function() {
-      aVous(false);
-    }, "dn-m-lien"), bouton("J'ai fini, voir la suite", suite, "dn-m-suite"));
+    B.append(bouton("Trois choses à vérifier vous-même", () => aVous(false), "dn-m-lien"), bouton("Voir la suite", suite, "dn-m-suite"));
     document.body.append(B);
     document.body.classList.add("dn-avous");
   }
   function suite() {
     window.location.href = FIN;
-  }
-  function donnerMonAvis() {
-    window.location.href = FIN + "?avis=1";
   }
   function lancerLaLecture() {
     construire();
@@ -1181,25 +1236,33 @@
   }
   function aVous(premiere) {
     guide.avous = true;
-    surveillerLesMissions();
     fermerLeTiroir();
     carteLibre("avous", function() {
-      var corps = el("div", "dn-g-corps"), q = el("h2", "", "À vous, librement");
+      var corps = el("div", "dn-g-corps"), q = el("h2", "", "Trois choses à vérifier vous-même");
       q.id = "dn-guide-q";
       q.tabIndex = -1;
-      corps.append(q, el("p", "", "Trois missions sur le dossier fictif, dans l'ordre que vous voulez. Elles se cochent dans votre navigateur ; rien n'est envoyé."));
+      corps.append(q, el("p", "", "À votre rythme, si vous le souhaitez."));
       var u = el("ol", "dn-missions-liste");
-      MISSIONS.forEach(function(m) {
-        var li = el("li", faites[m.cle] ? "faite" : "");
-        li.append(el("i", "", faites[m.cle] ? "✓" : ""), el("span", "", m.dit), el("small", "", m.aide));
+      pistes.forEach(([dit, aide]) => {
+        const li = el("li");
+        li.append(el("span", "", dit), el("small", "", aide));
         u.append(li);
       });
       corps.append(u);
       var L = el("div", "dn-lancer-lecture");
-      L.append(el("h3", "", "Lancer vous-même la lecture"), el("p", "", "Cet essai reprend exactement les étapes que vous suivrez sur votre ordinateur : vous lancez la lecture, Beaume lit le dossier, la lecture s'ouvre, vous vérifiez."), el("p", "dn-g-plus", "Deux différences, dites d'avance : le dossier est déjà déposé, et la lecture affichée, faite sur un Mac le 5 décembre 2026, est rejouée à sa vitesse réelle."), bouton("Lancer la lecture du dossier fictif", lancerLaLecture, "dn-g-second"));
+      L.append(el("h3", "", "Rejouer la lecture"), el("p", "dn-g-plus", "La lecture du 5 décembre 2026 sur Mac dure environ une minute. Le dossier fictif est déjà chargé."), bouton("Lancer la lecture du dossier fictif", lancerLaLecture, "dn-g-second"));
       corps.append(L);
+      var clo = el("div", "dn-cloture");
+      clo.append(el("p", "", "Merci pour votre temps."));
+      var sig = el("p", "", "Mathieu Bellot — Beaume");
+      sig.append(document.createElement("br"));
+      var mel = el("a", "", "mathieu.ballotma@gmail.com");
+      mel.href = "mailto:mathieu.ballotma@gmail.com";
+      sig.append(mel);
+      clo.append(sig);
+      corps.append(clo);
       var pied = el("div", "dn-g-pied");
-      pied.append(bouton("J'ai fini, voir la suite", suite, "dn-g-lien dn-g-passer"), bouton("Donner mon avis (2 min)", donnerMonAvis, "dn-g-lien dn-g-avis"), bouton(premiere ? "Commencer" : "Continuer", function() {
+      pied.append(bouton("J'ai fini, voir la suite", suite, "dn-g-lien dn-g-passer"), bouton(premiere ? "Commencer" : "Continuer", function() {
         sortir(function() {
           if (FAMILLE[vue] !== "lecture" && vue !== "manques" && vue !== "pieces" && vue !== "textes") lecture(barre); else barre();
         });
@@ -1226,7 +1289,6 @@
         passage: guide.passage,
         etapes: LISTE.length,
         parcours: guide.libre || (guide.pas === null ? guide.avous ? "libre" : null : LISTE === ESSAI ? "essai" : "visite"),
-        missions: Object.assign({}, faites),
         decale: guide.decale,
         mode: guide.mode,
         enCours: !!guide.enCours
@@ -1237,23 +1299,16 @@
   var bandeau = el("div", "");
   bandeau.id = "dn-bandeau";
   var dit = el("p", "");
-  dit.append(el("b", "", "Dossier fictif."), " Passages retenus par Beaume sur un Mac, sans connexion, affichés sans retouche.");
+  dit.append(el("b", "", "Dossier fictif."), " Lecture enregistrée sur Mac, affichée sans retouche.");
   var liens = el("nav", "");
   liens.setAttribute("aria-label", "Démonstration");
   var lancer = bouton("Visite guidée (5 min)", visite, "dn-lancer");
   lancer.id = "dn-lancer";
   var a1 = el("a", "", "Présentation");
   a1.href = "index.html";
-  var a2 = el("a", "", "Votre avis");
-  a2.href = FIN;
-  var a3 = el("a", "", "GitHub ↗");
-  a3.href = GITHUB;
-  a3.target = "_blank";
-  a3.rel = "noopener";
-  liens.append(lancer, a1, a2, a3);
+  liens.append(lancer, a1);
   bandeau.append(dit, liens);
   document.body.insertBefore(bandeau, document.body.firstChild);
-  if (AIDE) AIDE.poser(a3, "GitHub est un site public où des projets informatiques sont présentés. Le lien s'ouvre dans un nouvel onglet ; il est facultatif.", "apres");
   var veutEssai = /[?&]essai=1\b/.test(window.location.search);
   if (veutEssai || /[?&]visite=1\b/.test(window.location.search) || window.location.hash === "#visite") {
     document.body.classList.add("dn-prepare");

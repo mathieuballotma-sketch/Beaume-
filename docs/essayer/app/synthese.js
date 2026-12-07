@@ -180,7 +180,7 @@
       } : null,
       parties: [ {
         cle: "I",
-        titre: "I. Les faits, d'après les pièces",
+        titre: "I. Les faits et la procédure",
         sous: [ {
           cle: "IA",
           titre: "A. La relation de travail",
@@ -194,20 +194,20 @@
         }, {
           cle: "NC",
           titre: "Non classé",
-          regle: "Passages sans date lue, ni dans le passage ni pour la pièce : le programme ne les range pas dans le plan. Ils restent dans la lecture.",
+          regle: "Beaume n’a trouvé de date ni pour le passage ni pour la pièce.",
           passages: NC
         } ]
       }, {
         cle: "II",
-        titre: "II. Le litige",
+        titre: "II. Les prétentions et les moyens des parties",
         sous: [ {
           cle: "IIA",
-          titre: "A. Les demandes et moyens du demandeur",
+          titre: "A. Les prétentions et moyens du demandeur",
           regle: "Tirés de ses écritures : des prétentions et des moyens, non des faits établis.",
           passages: demande
         }, {
           cle: "IIB",
-          titre: "B. Les demandes et moyens de la défenderesse",
+          titre: "B. Les prétentions et moyens de la défenderesse",
           regle: "Tirés de ses écritures : des prétentions et des moyens, non des faits établis.",
           passages: defense
         } ]
