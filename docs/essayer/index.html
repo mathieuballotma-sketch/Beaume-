@@ -85,6 +85,7 @@
   <li>Les tableaux et les faits sans date restent faibles.</li>
   <li>Il ne relève pas encore de façon fiable les pièces annoncées et absentes : la visite le montre.</li>
   <li>Il ne relève pas encore tous les désaccords entre pièces.</li>
+  <li>Le dossier fictif lui-même contient encore des inexactitudes juridiques ; elles sont en cours de correction.</li>
 </ul>
 <h3>Ce qui n’est pas encore prouvé</h3>
 <ul>
@@ -139,10 +140,8 @@
 <p><strong>Beaume</strong> s’installe sur Mac. C’est le logiciel qui lit les dossiers.</p></div>
 </section>
 
-<section id="essai">
-<h2>Un essai sur vos propres dossiers</h2>
-<p>Pour essayer Beaume sur vos dossiers, écrivez-moi.</p>
-<div class="actions"><a class="bouton second" id="contact" href="mailto:mathieu.ballotma@gmail.com?subject=Beaume%20-%20essai%20sur%20mes%20dossiers">Demander un essai sur mes dossiers</a></div>
+<section id="plus-loin">
+<h2>Pour aller plus loin</h2>
 <p class="discret"><a href="https://github.com/mathieuballotma-sketch/Beaume-">La page du projet sur GitHub</a> présente les résultats mesurés et le contrôle des connexions ; elle est facultative.</p>
 <details class="plus" id="fabrication"><summary>Pour les plus curieux : comment est fait le dossier fictif</summary>
 <p>Les dossiers de vrais clients ne peuvent pas servir à éprouver Beaume. Il faut des dossiers fictifs, et la façon de les fabriquer compte : un dossier mal fabriqué fausse la mesure.</p>
@@ -160,7 +159,15 @@
 
 </main>
 <footer>Beaume · prototype · démonstration sur un dossier fictif · aucune pièce ne vient d'un vrai dossier.<br>Mathieu Bellot</footer>
+<dialog class="avertissement" id="avertissement" aria-labelledby="avert-titre">
+<h2 id="avert-titre">Avant de commencer</h2>
+<p>Beaume part d'une idée simple : il prépare la lecture, vous gardez le jugement. Il relève les passages utiles du dossier, les recopie mot pour mot et relie chacun à sa pièce et à sa page. Il ne résume pas et ne tranche rien : vous vérifiez, vous décidez.</p>
+<p>C'est encore un prototype, pas encore fiable sur le plan juridique : le dossier fictif comme la lecture de Beaume contiennent des erreurs, et certaines sont visibles ici.</p>
+<p>Beaume se construit avec les avocats qui l'essaient. Une erreur, un passage inutile, un besoin qui manque : vos remarques décident de ce qui sera corrigé, puis construit ensuite, jusqu'aux contre-arguments possibles.</p>
+<div class="actions"><a class="bouton" id="avert-commencer" href="app.html?visite=1">J'ai compris, commencer</a><a id="avert-signaler" href="avis.html?avis=1">Signaler une erreur</a></div>
+</dialog>
 <script src="app/aide.js"></script>
 <script src="app/accueil.js"></script>
+<script src="app/avertissement.js"></script>
 </body>
 </html>

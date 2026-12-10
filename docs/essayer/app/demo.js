@@ -1231,10 +1231,9 @@
       v.append(el("b", "", "Ce que cela vous évite"), el("span", "", "Commencer votre travail à partir d'une pile de pièces : vous partez d'un plan déjà classé."));
       corps.append(q, u, v);
       var pied = el("div", "dn-g-pied dn-fin");
-      var avis = el("a", "dn-g-suite", "Donner mon avis (2 min)"), essai = el("a", "dn-g-second", "Demander un essai sur mes dossiers");
+      var avis = el("a", "dn-g-suite", "Donner mon avis (2 min)");
       avis.href = FIN + "?avis=1";
-      essai.href = "mailto:mathieu.ballotma@gmail.com?subject=Beaume%20-%20essai%20sur%20mes%20dossiers";
-      pied.append(avis, essai, bouton("À vous d'essayer sur le dossier fictif", function() {
+      pied.append(avis, bouton("À vous d'essayer sur le dossier fictif", function() {
         aVous(true);
       }, "dn-g-lien"));
       var t = tete("Fin de la visite", "Fermer", function() {
