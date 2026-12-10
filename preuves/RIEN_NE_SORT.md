@@ -1,4 +1,4 @@
-# Rien ne sort de l'ordinateur : ce qui est vérifié, et comment le vérifier soi-même
+# Pendant l'analyse, rien ne sort de l'ordinateur : ce qui est vérifié, et comment le vérifier soi-même
 
 Relevé du 5 décembre 2026. La méthode est décrite ici en mots ; les programmes de contrôle restent privés.
 
@@ -16,14 +16,15 @@ Ce qui part est alors une adresse publique, avec l'identifiant de l'article.
 ## Ce qui est vérifié
 
 1. **L'analyse se fait dans un espace fermé au réseau.** Le système de l'ordinateur refuse toute connexion à l'analyse d'un dossier.
-   Le contrôle reproduit cet espace et tente d'en sortir de cinq façons :
+   Le contrôle reproduit cet espace et tente d'en sortir de six façons :
    - joindre Internet ;
    - envoyer sans connexion ;
    - joindre l'ordinateur lui-même par le réseau ;
    - ouvrir un port ;
-   - demander l'adresse d'un site.
+   - demander l'adresse d'un site ;
+   - passer par le service des noms du système, qui traduit le nom d'un site en adresse.
 
-   Le système doit tout refuser. Le seul canal permis relie l'analyse au moteur d'intelligence artificielle de Beaume, à l'intérieur
+   Toutes doivent être bloquées. Le seul canal permis relie l'analyse au moteur d'intelligence artificielle de Beaume, à l'intérieur
    de l'ordinateur, sans réseau.
 2. **Chaque sortie de l'application est notée.** Le contrôle relit ce relevé et signale toute destination autre que les deux
    ci-dessus.
@@ -34,7 +35,7 @@ Ce qui part est alors une adresse publique, avec l'identifiant de l'article.
 
 **Dernier passage consigné** : 2 décembre 2026, 8 h 06, sur l'ordinateur de développement, avec des dossiers fictifs.
 
-- L'espace fermé a tenu : 7 tentatives, toutes refusées.
+- L'espace fermé a tenu : 6 tentatives de sortie, toutes bloquées (5 refusées par le système, 1 restée sans réponse) ; le canal local entre Beaume et son moteur fonctionne.
 - 50 sorties ont été notées, toutes vers les fichiers publics des textes de loi.
 - 9 analyses ont été relues contre 16 journaux : aucune phrase de pièce n'y figure.
 - Verdict : rien d'anormal.
