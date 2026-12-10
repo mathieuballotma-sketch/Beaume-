@@ -2,8 +2,9 @@
 
 Ceci est ce que l'écran de Beaume a affiché le 4 décembre 2026 sur le dossier fictif L1, dans sa vue « L'essentiel ».
 L1 est une affaire inventée de droit du travail : 41 pièces, 88 pages. La vue « L'essentiel » montre les dates que le plus
-de pièces partagent (douze au plus) et, pour chacune, un passage recopié mot pour mot de sa pièce. Sur toute l'analyse, Beaume
-a recopié 144 passages, et les 144 sont retrouvés mot pour mot dans leur pièce.
+de pièces partagent (douze au plus) et, pour chacune, un passage recopié mot pour mot de sa pièce. La recopie mot pour mot ne se vérifie pas sur cet extrait
+(seuls douze passages et onze pages en images sont publiés) : elle se vérifie sur la démonstration « Essayer Beaume », avec les
+[essais de `preuves/`](../preuves/02_mot_pour_mot/LISEZMOI.md).
 
 > Dossier entièrement fictif : les personnes, les sociétés et les faits sont inventés.
 

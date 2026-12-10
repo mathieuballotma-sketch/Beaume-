@@ -55,8 +55,11 @@ seul endroit du dossier n'est écarté. Résultat : 0 sur L1 et sur L3, le 4 dé
 
 ## Exactitude des passages
 
-Sur la sortie de la démonstration (dossier L1, 4 décembre 2026, 22 h 29), les 144 passages affichés sont retrouvés mot pour mot
-dans leur pièce, à la page indiquée. C'est un contrôle automatique, refait à chaque analyse. Les 88 pages du dossier ont été lues.
+Sur la sortie de la démonstration « Essayer Beaume » (dossier fictif de licenciement, analyse du 5 décembre 2026), les 120 passages
+affichés et les 427 passages écartés sont retrouvés mot pour mot dans leur pièce, à la page indiquée. 120 + 427 = 547 phrases lues,
+chacune montrée ou écartée avec un motif. Les 41 pages de ce dossier contiennent toutes du texte (aucune page-image). Ces trois contrôles
+se relancent soi-même : [mot pour mot](02_mot_pour_mot/LISEZMOI.md), [bilan](03_bilan/LISEZMOI.md), [pages sans texte](04_pages_non_lues/LISEZMOI.md).
+Ils portent sur ce dossier fictif et sa sortie figée ; ils ne prouvent pas la pertinence des passages.
 
 ## Durée (indication)
 
