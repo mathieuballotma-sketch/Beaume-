@@ -221,7 +221,15 @@
   B.addEventListener("click", function() {
     ouvrir(false);
   });
-  if (/[?&]avis=1\b/.test(window.location.search)) ouvrir(true);
+  if (/[?&]avis=1\b/.test(window.location.search)) {
+    var Q = document.getElementById("questionnaire");
+    if (Q) Q.scrollIntoView({
+      block: "start"
+    });
+    B.focus({
+      preventScroll: true
+    });
+  }
 })();
 </script>
 </body>

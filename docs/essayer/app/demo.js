@@ -397,8 +397,53 @@
       T.querySelectorAll(".t-phrase, blockquote").forEach(enListe);
       memesNoms(T);
       if (lettre(p)) T.querySelector(".t-phrase")?.after(alerteDemo("lettre"));
+      reperesTiroir(p, T);
     }
     return r;
+  };
+  function reperesTiroir(p, T) {
+    var R = window.BEAUME_REPERES;
+    if (!R) return;
+    if (feuillet && feuillet.i === p.i) {
+      var bloc = T.querySelector(".feuillet-bloc");
+      if (bloc) R.poser(bloc.parentNode, bloc, "page", "Page de la pièce.", "Le passage est surligné ; comparez-le à la carte, puis revenez au passage.");
+    } else {
+      var tete = T.querySelector(".t-tete");
+      if (tete) R.poser(T, tete.nextSibling, "carte", "Carte du passage.", "Vérifiez la recopie sur la pièce, puis choisissez une décision avec les boutons.");
+    }
+  }
+  document.addEventListener("click", function(ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("#tiroir button") : null;
+    if (!b || !window.BEAUME_REPERES) return;
+    if (/^← Revenir au passage/.test(b.textContent || "")) BEAUME_REPERES.vu("page"); else if (/^Voir dans la pièce/.test(b.textContent || "")) BEAUME_REPERES.vu("carte");
+  }, true);
+  var gesteDit = null, geste0 = geste, dire0 = dire;
+  geste = function(p, quoi) {
+    var c = C[p.i] || {};
+    gesteDit = {
+      quoi: quoi,
+      recopie: !!c.recopie
+    };
+    if (window.BEAUME_REPERES) BEAUME_REPERES.vu("carte");
+    try {
+      return geste0.apply(this, arguments);
+    } finally {
+      gesteDit = null;
+    }
+  };
+  dire = function(texte) {
+    var a = Array.prototype.slice.call(arguments);
+    if (gesteDit && texte === "Enregistré dans ce navigateur.") {
+      var q = gesteDit.quoi;
+      a[0] = q === "validee" ? gesteDit.recopie ? "Validation retirée. Annulable." : "Recopie validée. Annulable." : {
+        note: "Note enregistrée. Annulable.",
+        retenue: "Passage retenu. Annulable.",
+        retiree: "Passage écarté. Annulable.",
+        contestee: "Passage contesté. Annulable.",
+        fausse: "Erreur signalée. Annulable."
+      }[q] || texte;
+    }
+    return dire0.apply(this, a);
   };
   ouvrirDossier = function(id) {
     pont().ouvrir(id).then(function(t) {
@@ -493,6 +538,7 @@
   }
   var ETAPES = [ {
     q: "Qu'est-ce que c'est ?",
+    ou: "Lecture, classement structuré",
     reste: "environ 5 min",
     texte: "Beaume sélectionne et classe les passages du dossier, sans reformuler leur contenu. Chaque extrait renvoie à la pièce et à la page.",
     plus: "Le classement structuré du dossier présente les faits et la procédure, puis les prétentions et les moyens des parties.",
@@ -510,10 +556,13 @@
     }
   }, {
     q: "Est-ce que je peux faire confiance à ce que je lis ?",
+    ou: function() {
+      return guide.fait ? "Lecture, page de la pièce" : "Lecture, carte du passage";
+    },
     reste: "environ 4 min",
     attend: true,
     texte: "Chaque passage est recopié mot pour mot, avec sa pièce et sa page. Vous pouvez le contrôler vous-même.",
-    demande: "À vous : cliquez sur « Voir dans la pièce → ».",
+    demande: "À vous : cliquez « Voir dans la pièce » ; la page de la pièce s'ouvre, passage surligné.",
     apres: "La pièce est ouverte à la bonne page, le passage surligné. Vous pouvez contrôler la recopie et ajouter une note.",
     evite: function() {
       return "Retrouver la page d'origine : un clic, au lieu de feuilleter les " + compte().pages + " pages.";
@@ -527,6 +576,7 @@
     }
   }, {
     q: "Qu'est-ce qui a été laissé de côté ?",
+    ou: "À contrôler, écartés à regarder",
     reste: "environ 3 min",
     texte: "Commencez par les « Écartés à regarder ». Ils concernent une partie et mentionnent un montant, un événement daté ou un terme décisif.",
     plus: "Dans chaque sujet, ouvrez les autres écartés par motif. La référence mène à la page de la pièce.",
@@ -540,6 +590,7 @@
     }
   }, {
     q: "Que manque-t-il au dossier ?",
+    ou: "À contrôler, pièces annoncées aux bordereaux",
     reste: "environ 2 min",
     texte: "Les deux bordereaux annoncent 24 pièces. Le dossier en contient 23.",
     plus: "Comparez les deux pièces n° 9. Seule la lettre de licenciement figure au dossier. Le procès-verbal annoncé par la société manque.",
@@ -553,6 +604,7 @@
     }
   }, {
     q: "Où vont mes documents ?",
+    ou: "Contrôle des connexions",
     reste: "environ 1 min",
     texte: "Écran enregistré sur le Mac pendant une vraie lecture ; la page que vous consultez est un site web.",
     plus: "Le contrôle vérifie si macOS refuse les tentatives de connexion. Sur Mac, activez un pare-feu comme LuLu, lancez une lecture et surveillez les demandes de Beaume.",
@@ -569,6 +621,7 @@
     }
   }, {
     q: "Que vérifiez-vous ?",
+    ou: "Lecture, carte du passage",
     reste: "moins d’1 min",
     texte: "Beaume ne tranche pas le dossier : l’avocat vérifie les extraits et conduit l’analyse.",
     plus: "« Validation de la recopie » confirme la citation. « Je retiens ce passage » marque votre choix. Une note laisse l’original intact.",
@@ -581,7 +634,8 @@
   } ];
   var ESSAI = [ {
     q: "Beaume lit le dossier",
-    texte: "C'est l'écran que vous aurez sur votre ordinateur, avec les mêmes étapes. Ici, la lecture faite sur un Mac le 5 décembre 2026 est rejouée à sa vitesse réelle.",
+    ou: "Lecture du dossier fictif, en cours",
+    texte: "C'est l'écran que vous aurez sur votre ordinateur ; certaines vues peuvent encore changer, et la visite guidée est propre à cette démonstration. Ici, la lecture faite sur un Mac le 5 décembre 2026 est rejouée à sa vitesse réelle.",
     plus: "La page web rejoue la lecture du dossier fictif.",
     avant: function(cb) {
       cb();
@@ -591,6 +645,7 @@
     }
   }, {
     q: "La lecture est ouverte",
+    ou: "Lecture, classement structuré",
     fin: true,
     texte: "Sur votre ordinateur, vous en seriez au même point. Ouvrez un passage, voyez-le dans la pièce, puis contrôlez la recopie ou ajoutez une note.",
     plus: "Deux différences avec votre ordinateur : ici, le dossier était déjà déposé, et la lecture était déjà faite.",
@@ -682,6 +737,7 @@
     var corps = el("div", "dn-g-corps"), q = el("h2", "", e.q);
     q.id = "dn-guide-q";
     q.tabIndex = -1;
+    if (e.ou) corps.append(el("p", "dn-g-lieu", "Vous êtes ici : " + val(e.ou)));
     corps.append(q, el("p", "", e.attend && fait ? e.apres : val(e.texte)));
     if (e.attend && !fait) corps.append(el("p", "dn-g-demande", e.demande)); else if (e.plus && !(e.attend && fait)) corps.append(el("p", "dn-g-plus", val(e.plus)));
     if (e.evite) {
@@ -750,7 +806,7 @@
     var W = window.innerWidth, H = window.innerHeight, main = document.querySelector("main"), r = main.getBoundingClientRect(), gauche = r.left - guide.decale, MARGE = 24;
     var larg = Math.min(380, Math.floor(W - (2 * MARGE + r.width + 12)));
     guide.mode = W >= 760 && larg >= 300 ? "cote" : "bas";
-    G.classList.remove("dn-libre");
+    G.classList.remove("dn-libre", "dn-recap");
     G.classList.toggle("dn-etroit", guide.mode === "bas");
     G.classList.toggle("dn-serre", guide.mode === "cote" && larg < 350);
     if (guide.mode === "cote") {
@@ -1182,16 +1238,20 @@
       u.append(el("li", "", guide.vus[3] ? "Vous avez vu ce qui manque au dossier." : "Vous n'avez pas vu ce qui manque au dossier : l'étape 4 le montre."));
       var v = el("p", "dn-g-evite");
       v.append(el("b", "", "Ce que cela vous évite"), el("span", "", "Commencer votre travail à partir d'une pile de pièces : vous partez d'un plan déjà classé."));
-      const maquette = el("a", "avis-direct", "Voir la maquette de la prochaine version");
-      maquette.href = "maquette.html";
-      corps.append(q, u, v, maquette);
-      var pied = el("div", "dn-g-pied");
-      pied.append(bouton("Voir la suite", suite, "dn-g-lien dn-g-passer"), bouton("À vous d'essayer", function() {
+      corps.append(q, u, v);
+      var pied = el("div", "dn-g-pied dn-fin");
+      var avis = el("a", "dn-g-suite", "Donner mon avis (2 min)"), essai = el("a", "dn-g-second", "Demander un essai sur mes dossiers");
+      avis.href = FIN + "?avis=1";
+      essai.href = "mailto:mathieu.ballotma@gmail.com?subject=Beaume%20-%20essai%20sur%20mes%20dossiers";
+      pied.append(avis, essai, bouton("À vous d'essayer sur le dossier fictif", function() {
         aVous(true);
-      }, "dn-g-suite"));
-      G.append(tete("Fin de la visite", "Fermer", function() {
+      }, "dn-g-lien"));
+      var t = tete("Fin de la visite", "Fermer", function() {
         sortir(barre);
-      }), corps, pied);
+      }), doublon = t.querySelector(".avis-direct");
+      if (doublon) doublon.remove();
+      G.classList.add("dn-recap");
+      G.append(t, corps, pied);
     });
   }
   const pistes = [ [ "Vérifiez la date d’entrée de M. Ferrandou.", "Cherchez « engagé » ou « entré » et consultez la pièce citée." ], [ "Comparez une citation avec l’original.", "Ouvrez un passage puis choisissez « Voir dans la pièce »." ], [ "Deux écrits portent-ils sur le même fait ?", "Dans « À contrôler », ouvrez « Rapprochements à examiner »." ] ];
@@ -1307,6 +1367,7 @@
   var a1 = el("a", "", "Présentation");
   a1.href = "index.html";
   liens.append(lancer, a1);
+  if (window.BEAUME_REPERES) BEAUME_REPERES.bascule(dit);
   bandeau.append(dit, liens);
   document.body.insertBefore(bandeau, document.body.firstChild);
   var veutEssai = /[?&]essai=1\b/.test(window.location.search);

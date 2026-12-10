@@ -8,43 +8,94 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="essayer.css">
 </head>
-<body>
+<body class="page-accueil">
 <div class="rassure" role="note"><p><strong>Aucun dossier à déposer.</strong> Rien à installer, aucun compte, aucun cookie. Le dossier est fictif.</p></div>
-<header class="haut"><span class="marque">Beaume</span><a class="etat" href="avis.html?avis=1">Donner mon avis</a></header>
-<main>
-<section class="premier" id="accueil">
-<p class="discret">Prototype · décembre 2026</p>
-<h1>Une première lecture de 41 pages de prud’hommes</h1>
-<p class="intention" id="stade">Beaume n'est pas un assistant juridique de plus : c'est la première étape, la lecture du dossier, qui prépare votre travail, y compris avec les outils que vous utilisez déjà. C'est encore un prototype, que je souhaite proposer aux avocats en 2027. Pour cela, j'ai besoin de vos premiers avis : ce qui vous manque, et ce qu'il faut adapter à votre pratique.</p>
-<p class="chapeau">Beaume sélectionne et classe les passages du dossier, sans reformuler leur contenu. Chaque référence vous ramène à la page de la pièce.</p>
-<p>Le classement structuré du dossier présente les faits et la procédure, puis les prétentions et les moyens des parties.</p>
-<p>Beaume ne tranche pas le dossier : l’avocat vérifie les extraits et conduit l’analyse.</p>
-<div class="actions"><a class="bouton" id="visite" href="app.html?visite=1">Visite guidée (5 min)</a><a id="libre" href="app.html">Explorer librement</a></div>
-<p class="discret">Six étapes. Vous pouvez quitter la visite à tout moment.</p>
+<header class="haut"><span class="marque">Beaume</span></header>
 
-<div class="carte" id="role"><h2>Où vous êtes et qui fait quoi</h2>
-<p><strong>GitHub</strong> héberge cette page publique.</p>
-<p><strong>Tally</strong> reçoit seulement les réponses au questionnaire facultatif.</p>
-<p><strong>Beaume</strong> s’installe sur Mac. C’est le logiciel qui lit les dossiers.</p></div>
+<section class="vitrine" id="accueil">
+<div class="v-texte">
+<p class="discret">Prototype · décembre 2026</p>
+<h1>Votre dossier de prud’hommes classé, chaque passage relié à sa pièce et à sa page.</h1>
+<p class="chapeau">Beaume relève et classe les passages du dossier, sans les reformuler. Vous vérifiez chacun sur sa pièce. Il ne tranche rien, et l’analyse reste sur votre ordinateur.</p>
+<p class="discret" id="effort">Démonstration sur un dossier fictif de 41 pages · rien à installer · aucun compte.</p>
+</div>
+<figure class="v-ecran">
+<div class="v-cadre">
+<p class="v-barre"><span class="v-badge">Reproduction réelle</span><span class="v-dit" id="v-dit" aria-live="polite">Écrans réels de Beaume, sur un dossier fictif.</span><button type="button" class="v-pause" id="v-pause" aria-pressed="false" hidden>Pause</button></p>
+<div class="v-vue" id="v-vue"><div class="f-toile" id="f-toile"><div class="f-camera" id="f-camera">
+  <img class="f-plan" data-p="vide" src="rendus/film_1_vide.webp" width="1280" height="800" alt="">
+  <img class="f-plan" data-p="pretes" src="rendus/film_2_pretes.webp" width="1280" height="800" alt="">
+  <img class="f-plan f-lecture" data-p="l1" src="rendus/film_3_lecture_01.webp" width="1280" height="800" alt="">
+  <img class="f-plan f-lecture" data-p="l2" src="rendus/film_3_lecture_02.webp" width="1280" height="800" alt="">
+  <img class="f-plan f-lecture" data-p="l3" src="rendus/film_3_lecture_03.webp" width="1280" height="800" alt="">
+  <img class="f-plan" data-p="classement" src="rendus/film_4_classement.webp" width="1280" height="800" alt="">
+  <img class="f-plan vu" data-p="carte" src="rendus/film_5_carte.webp" width="1280" height="800" alt="Écran réel de Beaume : un passage ouvert, avec sa pièce et sa page, et les boutons de décision.">
+  <img class="f-plan" data-p="piece" src="rendus/film_6_piece.webp" width="1280" height="800" alt="">
+  <img class="f-plan" data-p="valide" src="rendus/film_7_valide.webp" width="1280" height="800" alt="">
+</div></div></div>
+</div>
+</figure>
 </section>
+<main>
+
+<section id="ce-qu-est">
+<h2>Ce qu’est Beaume</h2>
+<ul class="points">
+  <li><strong>Il lit le dossier sur votre ordinateur.</strong> Les conclusions et les pièces, page par page.</li>
+  <li><strong>Il cite sans reformuler.</strong> Chaque passage retenu est recopié mot pour mot, avec sa pièce et sa page.</li>
+  <li><strong>Vous gardez la main.</strong> Beaume ne tranche pas le dossier&nbsp;: vous vérifiez les extraits et conduisez l’analyse.</li>
+</ul>
+</section>
+
+<section id="essayez">
+<h2>Essayez-le</h2>
+<p>La démonstration est une reproduction réelle&nbsp;: l’écran de Beaume et sa lecture d’un dossier fictif de prud’hommes, faite sur un Mac le 5&nbsp;décembre 2026 et rejouée dans votre navigateur, sans retouche.</p>
+<figure class="annotee">
+<div class="cadre">
+  <img src="rendus/etape3_carte.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Écran de la démonstration : à gauche les passages classés, à droite la carte du passage ouvert.">
+  <span class="cible" style="left:18.2%;top:44.3%;width:44.4%;height:11.3%"></span><span class="pastille" style="left:16.25%;top:50%">1</span>
+  <span class="cible" style="left:79.8%;top:54.9%;width:9.9%;height:3.3%"></span><span class="pastille" style="left:78.4%;top:56.5%">2</span>
+  <span class="cible" style="left:71.3%;top:67.7%;width:11.6%;height:4.6%"></span><span class="pastille" style="left:69.5%;top:70%">3</span>
+</div>
+<figcaption><ol class="ou-cliquer">
+  <li><span class="pastille">1</span><span>Cliquez un passage : sa carte s’ouvre à droite, avec sa pièce et sa page.</span></li>
+  <li><span class="pastille">2</span><span>Cliquez « Voir dans la pièce » : la page s’ouvre, le passage y est surligné.</span></li>
+  <li><span class="pastille">3</span><span>Cliquez « Validation de la recopie » : vous confirmez la citation, sans changer la valeur du fait.</span></li>
+</ol></figcaption>
+</figure>
+<div class="appel">
+<p><strong>Testez Beaume sur le dossier fictif.</strong> Cinq minutes, à votre rythme. Rien à installer, aucun compte.</p>
+<div class="actions"><a class="bouton clair" id="visite" href="app.html?visite=1">Tester Beaume (5&nbsp;min)</a><a id="libre" href="app.html">Explorer librement</a></div>
+</div>
+</section>
+
+<section id="avis">
+<h2>Votre avis compte</h2>
+<p class="intention" id="stade">Beaume, c'est la première étape, la lecture du dossier, qui prépare votre travail, y compris avec les outils que vous utilisez déjà. C'est encore un prototype, que je souhaite proposer aux avocats en 2027. Pour cela, j'ai besoin de vos premiers avis : ce qui vous manque, et ce qu'il faut adapter à votre pratique.</p>
+<div class="actions"><a class="bouton second" id="donner-avis" href="avis.html?avis=1">Donner mon avis (2 min)</a></div>
+<p class="discret">Le questionnaire est facultatif. Il ne se charge qu’au clic sur son bouton.</p>
+</section>
+
 <section id="limites">
 <h2>Limites</h2>
-<div class="limites"><ul>
-  <li>Aucun avocat ne l'a encore utilisé.</li>
-  <li>Sur des dossiers fictifs, il retrouve entre 36 % et 80 % des faits clés<span data-aide="Mesures internes sur trois dossiers fictifs : de 24 faits clés retrouvés sur 67 à 35 sur 44, selon le dossier. Le détail et les intervalles sont publiés avec le projet." data-aide-ou="dans"></span>.</li>
-  <li>Les tableaux et les faits sans date restent faibles.</li>
+<div class="limites">
+<h3>Ce qu’il fait encore mal</h3>
+<ul>
   <li>Il recopie encore des en-têtes et des signatures comme s'il s'agissait de faits : 25 passages sur 120 dans ce dossier.</li>
+  <li>Les tableaux et les faits sans date restent faibles.</li>
   <li>Il ne relève pas encore de façon fiable les pièces annoncées et absentes : la visite le montre.</li>
   <li>Il ne relève pas encore tous les désaccords entre pièces.</li>
+</ul>
+<h3>Ce qui n’est pas encore prouvé</h3>
+<ul>
+  <li>Aucun avocat ne l'a encore utilisé.</li>
+  <li>Sur des dossiers fictifs, il retrouve entre 36 % et 80 % des faits clés<span data-aide="Mesures internes sur trois dossiers fictifs : de 24 faits clés retrouvés sur 67 à 35 sur 44, selon le dossier. Le détail et les intervalles sont publiés avec le projet." data-aide-ou="dans"></span>.</li>
   <li>Mac uniquement pour l'instant.</li>
 </ul></div>
 <p class="discret">Les mesures et leurs intervalles : <a href="https://github.com/mathieuballotma-sketch/Beaume-/blob/main/preuves/RESULTATS.md">résultats publiés</a>.</p>
 </section>
 
 <section id="dossier">
-<details class="plus"><summary>Maquette de la prochaine version</summary>
-<p>Maquette de la prochaine version, préparée à la main pour recueillir votre avis. Elle n'est pas encore produite par Beaume.</p>
-<a href="maquette.html">Ouvrir la maquette</a></details>
 <h2>Le dossier fictif</h2>
 <p>25 fichiers : 2 jeux de conclusions et 23 pièces. Les bordereaux en annoncent 24 : une manque. Le dossier est celui de l'avocate du salarié. Chaque fichier s'ouvre : vous pouvez vérifier qu'un passage y figure, mot pour mot.</p>
 <details class="plus"><summary>Voir les 25 fichiers</summary>
@@ -82,7 +133,17 @@
 <p>La présentation, les repères sur les erreurs connues et les filtres des passages écartés sont propres à cette démonstration. Les notes et décisions restent dans votre navigateur.</p>
 <p>Les pièces ont été rédigées pour cet essai avec l’aide d’une intelligence artificielle. Les personnes, sociétés, adresses et numéros sont fictifs.</p>
 </details>
-<p class="discret"><a href="https://github.com/mathieuballotma-sketch/Beaume-">La page du projet sur GitHub</a> présente les résultats mesurés et le contrôle des connexions ; elle est facultative. Pour un essai sur vos propres dossiers : <a id="contact" href="mailto:mathieu.ballotma@gmail.com?subject=Beaume%20-%20d%C3%A9monstration">m'écrire</a>.</p>
+<div class="carte" id="role"><h2>Où vous êtes et qui fait quoi</h2>
+<p><strong>GitHub</strong> héberge cette page publique.</p>
+<p><strong>Tally</strong> reçoit seulement les réponses au questionnaire facultatif.</p>
+<p><strong>Beaume</strong> s’installe sur Mac. C’est le logiciel qui lit les dossiers.</p></div>
+</section>
+
+<section id="essai">
+<h2>Un essai sur vos propres dossiers</h2>
+<p>Pour essayer Beaume sur vos dossiers, écrivez-moi.</p>
+<div class="actions"><a class="bouton second" id="contact" href="mailto:mathieu.ballotma@gmail.com?subject=Beaume%20-%20essai%20sur%20mes%20dossiers">Demander un essai sur mes dossiers</a></div>
+<p class="discret"><a href="https://github.com/mathieuballotma-sketch/Beaume-">La page du projet sur GitHub</a> présente les résultats mesurés et le contrôle des connexions ; elle est facultative.</p>
 <details class="plus" id="fabrication"><summary>Pour les plus curieux : comment est fait le dossier fictif</summary>
 <p>Les dossiers de vrais clients ne peuvent pas servir à éprouver Beaume. Il faut des dossiers fictifs, et la façon de les fabriquer compte : un dossier mal fabriqué fausse la mesure.</p>
 <p><strong>Première idée écartée : tout faire écrire par une intelligence artificielle.</strong> Les pièces sont fluides, mais rien ne garantit leur cohérence. Dans nos premiers essais, des noms ou des éléments d'une affaire se retrouvaient dans une autre. Un texte qui se lit bien ne prouve pas que les faits, les personnes et leurs liens sont justes.</p>
@@ -100,5 +161,6 @@
 </main>
 <footer>Beaume · prototype · démonstration sur un dossier fictif · aucune pièce ne vient d'un vrai dossier.<br>Mathieu Bellot</footer>
 <script src="app/aide.js"></script>
+<script src="app/accueil.js"></script>
 </body>
 </html>

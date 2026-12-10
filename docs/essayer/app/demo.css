@@ -212,3 +212,21 @@ body.simple #dn-bandeau p { flex-basis:200px; }
 .dn-cloture { margin-top:14px; padding-top:10px; border-top:1px solid var(--trait); }
 .dn-cloture p { margin:0 0 6px; }
 .dn-cloture a { color:inherit; text-underline-offset:3px; }
+
+
+#dn-guide .dn-fin { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:10px; }
+#dn-guide .dn-fin a { display:inline-flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; white-space:normal; margin:0; line-height:1.3; }
+#dn-guide .dn-fin .dn-g-lien { grid-column:1 / -1; justify-self:start; white-space:normal; }
+#dn-guide.dn-recap .dn-g-evite { margin-top:14px !important; }
+#dn-guide.dn-etroit.dn-recap .dn-g-corps { flex:0 1 auto; }
+@media (max-width:480px) { #dn-guide .dn-fin { grid-template-columns:minmax(0, 1fr); } }
+
+
+.dn-g-lieu { margin:0 0 4px !important; font-size:13px; color:var(--doux); }
+body.dn-visite .repere-zone { display:none; }
+#tiroir .repere-zone { margin:4px 0 12px; }
+#dn-bandeau .aide-bascule { font-size:14px; margin-left:14px; padding:0; }
+
+
+html.dn-vitrine { scrollbar-width:none; } html.dn-vitrine::-webkit-scrollbar { display:none; }
+body.dn-vitrine #dn-bandeau, body.dn-vitrine #dn-guide, body.dn-vitrine #dn-anneau, body.dn-vitrine #dn-missions, body.dn-vitrine .repere-zone { display:none !important; }
