@@ -1,7 +1,7 @@
 # Beaume
 
 **Beaume lit le dossier de votre client sur votre ordinateur et vous montre chaque fait recopié mot pour mot, avec sa pièce et sa page.
-Rien n'est inventé, et rien du dossier ne sort de l'ordinateur.**
+Rien n'est inventé, et l'analyse du dossier reste sur l'ordinateur.**
 
 <p align="center">
   <img src="docs/images/demo.png" alt="Démonstration de Beaume sur un dossier fictif : à gauche les passages recopiés des pièces, à droite la page de la pièce avec le passage surligné" width="900">
@@ -28,7 +28,7 @@ dans votre navigateur. Les passages affichés sont ceux qu'il a retenus, sans re
 - La lecture suit le plan d'une note de synthèse. Chaque passage renvoie à sa pièce et à sa page ; la pièce s'ouvre à la bonne page,
   le passage surligné.
 - La page dit ce qui a été écarté et pourquoi, et ce que Beaume ne fait pas encore bien.
-- Rien à installer pour cet essai. Sur vos propres dossiers, Beaume s'installe sur votre Mac : rien ne sort de votre ordinateur.
+- Rien à installer pour cet essai. Sur vos propres dossiers, Beaume s'installe sur votre Mac : l'analyse de vos pièces reste sur votre ordinateur.
 
 La page est aussi dans [`docs/essayer/`](docs/essayer/).
 
@@ -36,7 +36,7 @@ La page est aussi dans [`docs/essayer/`](docs/essayer/).
 
 Vous lisez cette page sur GitHub, une plateforme publique où des millions de projets informatiques sont présentés et documentés,
 utilisée par les développeurs du monde entier. Beaume y a sa page : celle-ci. On y trouve, pour ceux qui le souhaitent, la
-présentation du projet, les résultats mesurés et leurs limites, la méthode de preuve, le contrôle « rien ne sort » et la
+présentation du projet, les résultats mesurés et leurs limites, la méthode de preuve, le contrôle des connexions pendant l'analyse et la
 démonstration. Où cliquer :
 
 - cette page d'accueil se lit comme un document (on l'appelle le « README ») ;
@@ -99,7 +99,7 @@ Intervalles de confiance à 95 % entre crochets.
 3. **Le critère est écrit avant.** Chaque essai est inscrit au registre avant la mesure : ce qui est attendu et ce qui le
    réfuterait. Chaque inscription contient l'empreinte de la précédente : le passé ne peut pas être réécrit sans que cela se voie.
 4. **Un vérificateur indépendant** compare ce que Beaume affiche à la liste scellée. Il ne rend que des nombres.
-5. **Rien ne sort** : un contrôle décrit dans [RIEN_NE_SORT](preuves/RIEN_NE_SORT.md), que chacun peut compléter avec ses propres
+5. **Rien ne sort pendant l'analyse** : un contrôle décrit dans [RIEN_NE_SORT](preuves/RIEN_NE_SORT.md), que chacun peut compléter avec ses propres
    outils de surveillance du réseau.
 
 Ce que ces preuves ne disent pas encore :
@@ -126,7 +126,7 @@ Le programme n'est pas distribué à ce stade.
   - lecture de tout le dossier ;
   - passages recopiés avec leur pièce et leur page ;
   - page de la pièce ouverte en un clic ;
-  - contrôle « rien ne sort » ;
+  - contrôle des connexions pendant l'analyse ;
   - preuves scellées.
 - **En cours** : les faits sans date ni montant, les lignes de tableau, les désaccords entre pièces.
 - **Ensuite** :

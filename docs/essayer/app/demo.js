@@ -98,16 +98,7 @@
   window.alerteDemo = function(cle) {
     const n = el("div", "dn-limite colonnes", defauts[cle] + " ");
     n.dataset.defaut = cle;
-    n.prepend(el("strong", "", "défaut connu, corrigé dans la prochaine version"), " · ");
-    const a = el("a", "", "Voir dans la maquette");
-    const cibles = {
-      lettre: "date-piece-09",
-      naissance: "chronologie",
-      bordereau: "piece-adverse-09"
-    };
-    a.href = "maquette.html#" + cibles[cle];
-    a.onclick = e => e.stopPropagation();
-    n.append(a);
+    n.prepend(el("strong", "", "défaut connu, correction prévue"), " · ");
     return n;
   };
   window.signalNaissance = z => {
