@@ -28,7 +28,7 @@ dans votre navigateur. Les passages affichés sont ceux qu'il a retenus, sans re
 - La lecture suit le plan d'une note de synthèse. Chaque passage renvoie à sa pièce et à sa page ; la pièce s'ouvre à la bonne page,
   le passage surligné.
 - La page dit ce qui a été écarté et pourquoi, et ce que Beaume ne fait pas encore bien.
-- Rien à installer pour cet essai. Sur vos propres dossiers, Beaume s'installe sur votre Mac : l'analyse de vos pièces reste sur votre ordinateur.
+- Rien à installer et rien à déposer pour cet essai : le dossier est fictif.
 
 La page est aussi dans [`docs/essayer/`](docs/essayer/).
 
@@ -65,7 +65,7 @@ demandent d'envoyer le dossier sur des serveurs extérieurs.
 | Principe | En pratique |
 |---|---|
 | **Local** | L'analyse se fait sur l'ordinateur, dans un espace fermé au réseau. Aucun mot du dossier n'est envoyé. |
-| **Rien d'inventé** | Beaume ne rédige pas les faits : il les recopie. Sur le dossier de la démonstration, les 144 passages affichés sont tous retrouvés mot pour mot dans leur pièce. |
+| **Rien d'inventé** | Beaume ne rédige pas les faits : il les recopie. Sur le dossier de la démonstration « Essayer Beaume », les 120 passages affichés et les 427 passages écartés sont tous retrouvés mot pour mot, à la page annoncée, par un [vérificateur que chacun peut relancer](preuves/02_mot_pour_mot/LISEZMOI.md). |
 | **Vérifiable en un geste** | Chaque passage renvoie à sa pièce et à sa page. L'avocat contrôle la source au lieu de faire confiance. |
 | **Franc sur ses limites** | Il signale ce qu'il n'a pas lu et n'annonce jamais un résultat « complet ». |
 
@@ -101,6 +101,7 @@ Intervalles de confiance à 95 % entre crochets.
 4. **Un vérificateur indépendant** compare ce que Beaume affiche à la liste scellée. Il ne rend que des nombres.
 5. **Rien ne sort pendant l'analyse** : un contrôle décrit dans [RIEN_NE_SORT](preuves/RIEN_NE_SORT.md), que chacun peut compléter avec ses propres
    outils de surveillance du réseau.
+6. **Des essais que vous pouvez relancer vous-même**, sur des pièces fictives, sans rien connaître de l'intérieur de Beaume : [`preuves/`](preuves/LISEZMOI.md). Chacun est vu échouer sur une sortie abîmée volontairement, puis réussir sur la vraie. Ils ne prouvent ni la pertinence juridique, ni le comportement sur un dossier réel.
 
 Ce que ces preuves ne disent pas encore :
 
@@ -116,7 +117,7 @@ Ce que ces preuves ne disent pas encore :
   sur une vraie analyse du dossier fictif L1. Un clic ouvre le passage, puis la page de la pièce, le passage surligné.
   Rien à installer. La même page est dans [`docs/demo/`](docs/demo/).
 - **Un extrait lisible ici** : [`demo/`](demo/README.md). Une vidéo tournée sur un ordinateur hors réseau viendra s'y ajouter.
-- **Vous êtes avocat ?** Devenez avocat pilote, ou confiez-nous un dossier fictif de votre choix pour un essai : voir [Contact](#contact).
+- **Vous êtes avocat ?** Devenez avocat pilote : voir [Contact](#contact).
 
 Le programme n'est pas distribué à ce stade.
 
@@ -137,12 +138,12 @@ Le programme n'est pas distribué à ce stade.
 
 ## Contact
 
-Avocat pilote, essai sur vos dossiers, question sur les preuves :
-**[mathieu.ballotma@gmail.com](mailto:mathieu.ballotma@gmail.com?subject=Essai%20de%20Beaume%20sur%20mes%20dossiers)**.
+Avocat pilote, question sur les preuves, remarque sur la démonstration :
+**[mathieu.ballotma@gmail.com](mailto:mathieu.ballotma@gmail.com?subject=Beaume)**.
 
 Merci de n'envoyer aucun dossier réel.
 
 ## Licence
 
-Contenu publié à partir de décembre 2026 : tous droits réservés (voir [LICENSE](LICENSE)). Les versions publiées jusqu'au
+Contenu publié à partir de décembre 2026 : tous droits réservés (voir [LICENSE](LICENSE)), sauf le dossier [`preuves/`](preuves/), sous licence MIT (voir [`preuves/LICENSE`](preuves/LICENSE)). Les versions publiées jusqu'au
 29 novembre 2026 restent sous licence AGPL-3.0, dans l'historique du dépôt (repère `archive-octobre-2026`).

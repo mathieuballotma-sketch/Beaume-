@@ -6,5 +6,8 @@ Le contenu publié dans ce dépôt à partir de décembre 2026 n'est concédé s
 la page de démonstration, ses données et ses images. Il peut être consulté sur GitHub. Toute reproduction, modification ou
 diffusion demande l'accord écrit du titulaire.
 
+Exception : le dossier « preuves/ » est sous licence MIT, selon les termes du fichier preuves/LICENSE. Cette exception ne s'applique à rien
+d'autre dans le dépôt.
+
 Les versions publiées jusqu'au 29 novembre 2026 restent sous licence GNU Affero General Public License version 3 (AGPL-3.0),
 selon leurs termes. Elles sont consultables dans l'historique du dépôt, sous le repère « archive-octobre-2026 ».
