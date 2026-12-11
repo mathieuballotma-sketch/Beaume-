@@ -1,0 +1,24 @@
+name: Erreur dans la démonstration
+description: Un passage faux, inutile ou manquant, un lien cassé, un texte qui surestime Beaume.
+labels: ["demonstration"]
+body:
+  - type: markdown
+    attributes:
+      value: "Dossier fictif uniquement. N'envoyez aucune pièce ni donnée réelle."
+  - type: input
+    id: ou
+    attributes:
+      label: Où ?
+      description: Adresse de la page, pièce et numéro de page.
+    validations:
+      required: true
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Ce que vous avez vu, et ce que vous attendiez
+    validations:
+      required: true
+  - type: input
+    id: navigateur
+    attributes:
+      label: Navigateur et appareil

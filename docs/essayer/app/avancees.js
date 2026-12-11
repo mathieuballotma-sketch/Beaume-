@@ -29,10 +29,10 @@
         if (!r.ok) throw new Error("absent");
         return r.json();
       }).then(valide).catch(function() {
-        return null;
+        return valide(window.AVANCEES_SECOURS);
       });
     } catch (e) {
-      return Promise.resolve(null);
+      return Promise.resolve(valide(window.AVANCEES_SECOURS));
     }
   }
   function morceaux(date) {

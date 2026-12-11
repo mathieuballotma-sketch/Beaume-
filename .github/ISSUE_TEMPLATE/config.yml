@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Faille de sécurité ou de confidentialité
+    url: https://github.com/mathieuballotma-sketch/Beaume-/security/advisories/new
+    about: Signalement privé. Ne rien publier ici.
