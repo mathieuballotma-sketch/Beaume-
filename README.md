@@ -11,8 +11,7 @@ Rien n'est inventé, et l'analyse du dossier reste sur l'ordinateur.**
   <a href="https://mathieuballotma-sketch.github.io/Beaume-/essayer/"><b>Essayer Beaume : une visite de 5 minutes</b></a> ·
   <a href="preuves/RESULTATS.md">Résultats mesurés</a> ·
   <a href="#comment-cest-prouvé">Comment c'est prouvé</a> ·
-  <a href="#contact">Avocat pilote</a> ·
-  <a href="README.en.md">English</a>
+  <a href="#contact">Avocat pilote</a>
 </p>
 
 > Beaume est un prototype. Aucun avocat ne l'a encore utilisé. Les chiffres ci-dessous sont des mesures internes, faites sur des
@@ -141,7 +140,7 @@ Le programme n'est pas distribué à ce stade.
 Avocat pilote, question sur les preuves, remarque sur la démonstration :
 **[mathieu.ballotma@gmail.com](mailto:mathieu.ballotma@gmail.com?subject=Beaume)**.
 
-Merci de n'envoyer aucun dossier réel.
+Merci de n'envoyer aucun dossier réel. Pour contribuer : [CONTRIBUTING](CONTRIBUTING.md), [code de conduite](CODE_OF_CONDUCT.md), [sécurité](SECURITY.md).
 
 ## Licence
 

@@ -1,5 +1,12 @@
 # Journal des versions publiques
 
+## 11/12/2026 — démonstration et dépôt remis à niveau
+
+- Démonstration : « Avant de commencer » puis « Ce qui a changé » s'affichent aussi quand la page est ouverte depuis un dossier (copie de secours des avancées, `scripts/synchroniser_avancees.py`).
+- La page d'accueil du site mène d'abord à « Essayer Beaume » ; l'ancienne démonstration `demo/` porte un bandeau « prototype » et renvoie vers l'avertissement.
+- Ajouts : `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, modèles de signalement et de demande de fusion, contrôle `scripts/controler_depot.py`.
+- Retrait de `README.en.md` : le dépôt est en français.
+
 ## 10/12/2026 — essais relançables, corrections
 
 - **Quatre essais indépendants sont publiés dans [`preuves/`](preuves/LISEZMOI.md)**. Chacun se relance seul, sur des pièces fictives, et a été vu échouer sur une sortie volontairement abîmée avant de réussir sur la vraie :
