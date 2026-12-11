@@ -69,6 +69,12 @@
 </div>
 </section>
 
+<section id="avancees-accueil" aria-labelledby="avancees-titre" hidden>
+<h2 id="avancees-titre">Ce qui a changé</h2>
+<ul class="avances-courtes" id="avancees-liste"></ul>
+<p class="discret"><a href="avancees.html">Tout voir</a></p>
+</section>
+
 <section id="avis">
 <h2>Votre avis compte</h2>
 <p class="intention" id="stade">Beaume, c'est la première étape, la lecture du dossier, qui prépare votre travail, y compris avec les outils que vous utilisez déjà. C'est encore un prototype, que je souhaite proposer aux avocats en 2027. Pour cela, j'ai besoin de vos premiers avis : ce qui vous manque, et ce qu'il faut adapter à votre pratique.</p>
@@ -160,14 +166,25 @@
 </main>
 <footer>Beaume · prototype · démonstration sur un dossier fictif · aucune pièce ne vient d'un vrai dossier.<br>Mathieu Bellot</footer>
 <dialog class="avertissement" id="avertissement" aria-labelledby="avert-titre">
+<div data-page="1">
 <h2 id="avert-titre">Avant de commencer</h2>
 <p>Beaume part d'une idée simple : il prépare la lecture, vous gardez le jugement. Il relève les passages utiles du dossier, les recopie mot pour mot et relie chacun à sa pièce et à sa page. Il ne résume pas et ne tranche rien : vous vérifiez, vous décidez.</p>
 <p>C'est encore un prototype, pas encore fiable sur le plan juridique : le dossier fictif comme la lecture de Beaume contiennent des erreurs, et certaines sont visibles ici.</p>
 <p>Beaume se construit avec les avocats qui l'essaient. Une erreur, un passage inutile, un besoin qui manque : vos remarques décident de ce qui sera corrigé, puis construit ensuite, jusqu'aux contre-arguments possibles.</p>
 <div class="actions"><a class="bouton" id="avert-commencer" href="app.html?visite=1">J'ai compris, commencer</a><a id="avert-signaler" href="avis.html?avis=1">Signaler une erreur</a></div>
+</div>
+<div data-page="2" hidden>
+<h2 id="avert-titre2" tabindex="-1">Ce qui a changé</h2>
+<ul class="avances" id="avert-fait"></ul>
+<h3>En ce moment, nous travaillons sur</h3>
+<ul class="avances" id="avert-cours"></ul>
+<p class="tout-voir"><a href="avancees.html">Tout voir</a></p>
+<div class="actions"><a class="bouton" id="avert-demo" href="app.html?visite=1">Commencer la démonstration</a><button type="button" class="bouton second" id="avert-retour">Retour</button></div>
+</div>
 </dialog>
 <script src="app/aide.js"></script>
 <script src="app/accueil.js"></script>
+<script src="app/avancees.js"></script>
 <script src="app/avertissement.js"></script>
 </body>
 </html>
